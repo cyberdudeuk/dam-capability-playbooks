@@ -117,17 +117,25 @@ jobs:
           body="$(printf 'The daily data portals compass check found changes in the other portals. Missing links are already hidden from the compass, so nobody is sent to a missing page; a person needs to decide the new mapping.\n\n```\n%s\n```\n\nClose this issue when the mapping in tools/compass.py or compass/compass.yaml is updated.' "$(cat build/compass-sync.txt)")"
           existing=$(gh issue list --label compass-sync --state open --json number -q '.[0].number')
           if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "Data portals compass: new pages to map" --label compass-sync --body "$body"; fi
-      - name: Publish to the gh-pages branch (GitHub Pages source - Deploy from a branch, gh-pages, root)
+      - name: Publish (the full site for the Data Asset Management Hub; forwarding pages to GitHub Pages)
+        # Owner decision, 29 November 2026: the playbooks are now one portal with the Data Asset Management Hub.
+        # The full, checked site (health run, ideas and compass sync included) goes to the published-site branch, which the
+        # Hub merges; GitHub Pages serves tools/retire.py's output: every page forwards to the same page in the Hub, while
+        # data files, downloads, feeds and embeds stay where harvesters and intranets expect them.
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cd site
-          git init -q
-          git checkout -q -b gh-pages
-          git add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Publish ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+          python tools/retire.py --site site --out site-retired
+          for pair in "site:published-site" "site-retired:gh-pages"; do
+            dir="${pair%%:*}"; branch="${pair##*:}"
+            ( cd "$dir"
+              git init -q
+              git checkout -q -b "$branch"
+              git add -A
+              git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Publish ${GITHUB_SHA}"
+              git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$branch" )
+          done
           src=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq '.build_type + ":" + (.source.branch // "")' 2>/dev/null || echo unknown)
           if [ "$src" != "legacy:gh-pages" ]; then
             echo "::warning::Published to gh-pages, but GitHub Pages is set to '${src}'. In Settings, Pages, choose 'Deploy from a branch', branch gh-pages, folder / (root)."
