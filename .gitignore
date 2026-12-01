@@ -3,3 +3,8 @@ node_modules/
 __pycache__/
 *.pyc
 build/
+
+# templates-kit/build holds the kit's generator and tests, not build output (defect G1, 1 Dec 2026)
+!templates-kit/build/
+templates-kit/build/__pycache__/
+templates-kit/build/specs/__pycache__/
