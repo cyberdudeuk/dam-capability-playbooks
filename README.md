@@ -6,7 +6,14 @@ Step-by-step guidance on data governance, data cataloguing and data quality for 
 with the [data asset management policy in government](https://www.gov.uk/government/publications/data-asset-management-policy-in-government)
 as the spine.
 
-**Use it:** https://cyberdudeuk.github.io/dam-capability-playbooks/
+**Use it in the Hub:** https://gds-dtx.github.io/data-asset-management-hub/playbooks/
+
+**This repository is now the sandbox.** The live playbooks are part of the
+[Data Asset Management Hub](https://gds-dtx.github.io/data-asset-management-hub/), which merges a pinned release of this
+site (its `playbooks.pin.json`), so nothing here reaches the live Hub until a managed release moves the pin. Use this
+repository to try new features and future iterations. Its own site
+(https://cyberdudeuk.github.io/dam-capability-playbooks/) stays up while testers move across. The templates kit is
+maintained in the Hub; the old kit address here forwards there (D-081).
 
 **Status:** prototype. Not an official GOV.UK service or published guidance. Where it repeats GDS guidance, the GOV.UK page is
 the authority. Content under the [Open Government Licence v3.0](docs/CONTENT-LICENCE.md); code under the [MIT licence](LICENSE);
