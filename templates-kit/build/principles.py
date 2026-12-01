@@ -20,7 +20,7 @@ PRINCIPLES = {
 # Template ID -> the principle keys it gives evidence for, strongest first.
 # A template may evidence several principles; leave one out rather than guess.
 TEMPLATE_PRINCIPLES = {
-    # TODO(Emanuel): map the 34 template IDs (T-GOV-1 ... T-TAX-2) to keys of PRINCIPLES.
+    # TODO(playbooks maintainer): map the 34 template IDs (T-GOV-1 ... T-TAX-2) to keys of PRINCIPLES.
 }
 
 

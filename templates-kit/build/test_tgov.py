@@ -35,7 +35,7 @@ A = "T-GOV-5 Actions"
 put(A, 8, **{"Action": "a", "From (type)": "Decision", "From (reference)": "DEC-001", "Due date": d(-1), "Status": "In progress"})
 put(A, 9, **{"Action": "a", "From (type)": "Issue", "From (reference)": "ISS-999", "Due date": d(5), "Status": "Done"})
 put(A, 10, **{"Action": "a", "From (type)": "Meeting", "From (reference)": "Board 3 Feb", "Status": "Not started"})
-# B1 regression (Bryce Cochrane's pilot review comments, 30 Nov 2026): renamed Dependencies date drives the flag
+# B1 regression (the pilot reviewer's comments, 30 Nov 2026): renamed Dependencies date drives the flag
 DP = "T-GOV-5 Dependencies"
 put(DP, 8, **{"We depend on": "x", "For what": "y", "Required by (date)": d(-1), "Status": "On track"})
 put(DP, 9, **{"We depend on": "x", "For what": "y", "Required by (date)": d(7), "Status": "On track"})

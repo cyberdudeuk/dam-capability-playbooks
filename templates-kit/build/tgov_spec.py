@@ -6,7 +6,7 @@ builder, the data dictionary sheet and the checks all read this file, so they ca
 
 Origin codes:
   PB   field defined by the DAM capability playbooks (content/playbooks.yaml, templates)
-  SPLIT a playbook field split into separate columns so it can be filtered (Bryce Cochrane's review, 30 Nov 2026)
+  SPLIT a playbook field split into separate columns so it can be filtered (pilot review, 30 Nov 2026)
   ADD  field added by this workbook; a proposal to fold back into the playbooks
   CALC calculated by a formula; never typed
 """
