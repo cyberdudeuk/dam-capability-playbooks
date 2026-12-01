@@ -1,0 +1,4730 @@
+{
+ "version": "0.1.0",
+ "as_of": "2026-12-01",
+ "workbooks": [
+  {
+   "id": "01-governance",
+   "title": "Data governance templates (T-GOV-1, T-GOV-2, T-GOV-3, T-GOV-4, T-GOV-5, T-GOV-6)",
+   "file": "01-governance.xlsx",
+   "ods": "01-governance.ods",
+   "sheets": [
+    {
+     "name": "T-GOV-1 Charter",
+     "key": "T-GOV-1",
+     "purpose": "One row per governance body: what it is for, what it covers, its authority, who sits on it, what it may decide and how often it is reviewed.",
+     "when": "",
+     "who": "",
+     "columns": [
+      {
+       "h": "Charter ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Governance body or forum",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Forums",
+       "calc": false
+      },
+      {
+       "h": "Purpose",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Scope and exclusions",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Authority and sponsor (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Membership (roles)",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Decision rights",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Review cadence",
+       "ob": "M",
+       "t": "List",
+       "lst": "Cadence",
+       "calc": false
+      },
+      {
+       "h": "Signed off by (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Signed off by (name, working copy only)",
+       "ob": "O",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Sign-off date",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Next review due",
+       "ob": "CALC",
+       "t": "Date",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Review status",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    },
+    {
+     "name": "T-GOV-2 Ownership",
+     "key": "T-GOV-2",
+     "purpose": "One row per critical data asset: who is accountable for it, who runs it, who takes over, and how long it is kept.",
+     "when": "",
+     "who": "",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Ownership option",
+       "ob": "M",
+       "t": "List",
+       "lst": "OwnershipOption",
+       "calc": false
+      },
+      {
+       "h": "Data owner (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Information asset owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Data steward (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Data custodian (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Successor (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Effective date",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Training completed",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo",
+       "calc": false
+      },
+      {
+       "h": "Next review",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Retention schedule reference",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Retention period",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Disposal action",
+       "ob": "R",
+       "t": "List",
+       "lst": "DisposalAction",
+       "calc": false
+      },
+      {
+       "h": "Retention review date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Longer retention approved by (role)",
+       "ob": "O",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Owner and successor named",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Review status",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Longer retention logged as exception",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Duplicate identifier",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    },
+    {
+     "name": "T-GOV-6 Sharing agreement",
+     "key": "T-GOV-6",
+     "purpose": "The questions the ICO's data sharing code says an agreement should answer. Your organisation may call it an information sharing agreement or protocol. It does not replace legal advice or a DPIA.",
+     "when": "When personal data or critical assets are shared with another organisation.",
+     "who": "Accountable: Data owner. Responsible: Data steward. Consulted: Data protection officer.",
+     "columns": [
+      {
+       "h": "Agreement reference",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Parties",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Controller at each stage, including after sharing",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data protection officer or responsible contact for each party (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Purpose and specific aims",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Why sharing is necessary to meet them",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Benefits to people or society",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Lawful basis for each party",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Legal gateway or power",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data items shared (data specification)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Formats and standards (for example, how dates of birth are recorded)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Access and security arrangements",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "How people's rights are met",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "How accuracy is checked and errors corrected",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Retention and deletion of shared data",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Ending the sharing (deletion or return of data)",
+       "ob": "R",
+       "t": "List",
+       "lst": "EndingthesharingList",
+       "calc": false
+      },
+      {
+       "h": "Review date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Review triggers",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Freedom of information publication scheme entry",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "DPIA reference",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Catalogue record of the shared asset",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-GOV-3 Decisions",
+     "key": "T-GOV-3",
+     "purpose": "One row per governance decision: what was decided, by whom, why, which assets it affects and what would make you look at it again.",
+     "when": "",
+     "who": "",
+     "columns": [
+      {
+       "h": "Decision ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Decision",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Decided by (role or forum)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Forums",
+       "calc": false
+      },
+      {
+       "h": "Rationale",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Assets affected",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Review trigger",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "First asset found in register",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    },
+    {
+     "name": "T-GOV-4 Exceptions",
+     "key": "T-GOV-4",
+     "purpose": "One row per approved deviation from policy, each with an owner, a person who accepted the risk, and an expiry date.",
+     "when": "",
+     "who": "",
+     "columns": [
+      {
+       "h": "Exception ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Policy deviated from",
+       "ob": "M",
+       "t": "List",
+       "lst": "Policies",
+       "calc": false
+      },
+      {
+       "h": "Assets affected",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Rationale",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Risk accepted by (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Start date",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Expiry date",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Review outcome",
+       "ob": "R",
+       "t": "List",
+       "lst": "ReviewOutcome",
+       "calc": false
+      },
+      {
+       "h": "Days to expiry",
+       "ob": "CALC",
+       "t": "Number",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Status",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "What the requirement says",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    },
+    {
+     "name": "T-GOV-5 Risks",
+     "key": "T-GOV-5",
+     "purpose": "One row per risk: something that might happen and would harm the assets or the work.",
+     "when": "",
+     "who": "",
+     "columns": [
+      {
+       "h": "Risk ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Date raised",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Description",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Cause",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Effect",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Likelihood (1-5)",
+       "ob": "M",
+       "t": "List",
+       "lst": "Scale5",
+       "calc": false
+      },
+      {
+       "h": "Impact (1-5)",
+       "ob": "M",
+       "t": "List",
+       "lst": "Scale5",
+       "calc": false
+      },
+      {
+       "h": "Score",
+       "ob": "CALC",
+       "t": "Number",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Rating",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Response",
+       "ob": "M",
+       "t": "List",
+       "lst": "RiskResponse",
+       "calc": false
+      },
+      {
+       "h": "Status",
+       "ob": "M",
+       "t": "List",
+       "lst": "RiskStatus",
+       "calc": false
+      },
+      {
+       "h": "Review date",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Review overdue",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    },
+    {
+     "name": "T-GOV-5 Issues",
+     "key": "T-GOV-5",
+     "purpose": "One row per problem that is happening now, including data quality issues coming in from the DQAP.",
+     "when": "",
+     "who": "",
+     "columns": [
+      {
+       "h": "Issue ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Date raised",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Description",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Impact",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Priority",
+       "ob": "M",
+       "t": "List",
+       "lst": "Priority",
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Action",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Target date",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Status",
+       "ob": "M",
+       "t": "List",
+       "lst": "IssueStatus",
+       "calc": false
+      },
+      {
+       "h": "Overdue",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    },
+    {
+     "name": "T-GOV-5 Actions",
+     "key": "T-GOV-5",
+     "purpose": "One row per action, with where it came from, who does it and by when.",
+     "when": "",
+     "who": "",
+     "columns": [
+      {
+       "h": "Action ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Date raised",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Action",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "From (type)",
+       "ob": "M",
+       "t": "List",
+       "lst": "ActionSource",
+       "calc": false
+      },
+      {
+       "h": "From (reference)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Due date",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Status",
+       "ob": "M",
+       "t": "List",
+       "lst": "ActionStatus",
+       "calc": false
+      },
+      {
+       "h": "Overdue",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Reference found",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    },
+    {
+     "name": "T-GOV-5 Assumptions",
+     "key": "T-GOV-5",
+     "purpose": "One row per assumption the work relies on, with how and when you will test it.",
+     "when": "",
+     "who": "",
+     "columns": [
+      {
+       "h": "Assumption ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Date raised",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Assumption",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Why we believe it",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "How and when we will test it",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Status",
+       "ob": "M",
+       "t": "List",
+       "lst": "AssumptionStatus",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-GOV-5 Dependencies",
+     "key": "T-GOV-5",
+     "purpose": "One row per thing you need from someone else, by when.",
+     "when": "",
+     "who": "",
+     "columns": [
+      {
+       "h": "Dependency ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Date raised",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "We depend on",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "For what",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Needed by",
+       "ob": "M",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "M",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Status",
+       "ob": "M",
+       "t": "List",
+       "lst": "DependencyStatus",
+       "calc": false
+      },
+      {
+       "h": "Flag",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "02-cataloguing.xlsx",
+    "title": "02-cataloguing",
+    "carry": "Copy the Asset identifier and Asset title columns from T-GOV-2 Ownership into the next workbook's Your assets sheet."
+   },
+   "exports": [
+    "tasks"
+   ]
+  },
+  {
+   "id": "02-cataloguing",
+   "title": "Data cataloguing templates (T-CAT-1, T-CAT-2, T-CAT-3, T-CAT-4)",
+   "file": "02-cataloguing.xlsx",
+   "ods": "02-cataloguing.ods",
+   "sheets": [
+    {
+     "name": "Your assets",
+     "key": "ASSETS",
+     "purpose": "List your critical data assets once. The other sheets check every asset identifier against this list.",
+     "when": "First, before any other sheet: copy the list from your ownership register (T-GOV-2) or your catalogue.",
+     "who": "The person filling in the workbook.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-CAT-1 Designation log",
+     "key": "T-CAT-1",
+     "purpose": "Candidate and designation log",
+     "when": "Data cataloguing step 'Test and designate': The candidate list is complete.",
+     "who": "Accountable: Chief data officer. Responsible: Lead policy coordinator, Data owner. Consulted: Data steward, Data protection officer.",
+     "columns": [
+      {
+       "h": "Candidate",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Found in (catalogue, IAR or sharing register)",
+       "ob": "R",
+       "t": "List",
+       "lst": "FoundinList",
+       "calc": false
+      },
+      {
+       "h": "Provided to or acquired from",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Purpose (one or more of seven)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Purposes",
+       "calc": false
+      },
+      {
+       "h": "Scope tests passed",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Designated (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Reason",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Decided by (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-CAT-2 Catalogue record",
+     "key": "T-CAT-2",
+     "purpose": "Critical data asset catalogue record",
+     "when": "Data cataloguing step 'Describe': The asset has an owner.",
+     "who": "Accountable: Data owner. Responsible: Data steward, Catalogue manager. Consulted: Data custodian, Data quality lead or analyst.",
+     "columns": [
+      {
+       "h": "Title (title)",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Alternative title (alternativeTitle)",
+       "ob": "O",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Description (description)",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Identifier (identifier)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Publisher (publisher)",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Update frequency (accrualPeriodicity)",
+       "ob": "M",
+       "t": "List",
+       "lst": "Frequency",
+       "calc": false
+      },
+      {
+       "h": "Personal data (personalData)",
+       "ob": "M",
+       "t": "List",
+       "lst": "PersonalData",
+       "calc": false
+      },
+      {
+       "h": "Creator (creator)",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Created (dateCreated)",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Time period covered (temporalCoverage)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Conforms to (conformsTo)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Access rights (accessRights)",
+       "ob": "R",
+       "t": "List",
+       "lst": "AccessRights",
+       "calc": false
+      },
+      {
+       "h": "Security classification (securityClassification)",
+       "ob": "R",
+       "t": "List",
+       "lst": "SecurityClass",
+       "calc": false
+      },
+      {
+       "h": "Licence (licence)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Licences",
+       "calc": false
+      },
+      {
+       "h": "Media type (mediaType)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Expires (expires)",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Replaced by (supersededBy)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Contact point (team or form)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Purpose",
+       "ob": "R",
+       "t": "List",
+       "lst": "Purposes",
+       "calc": false
+      },
+      {
+       "h": "Last reviewed",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Next review",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Retention period",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Disposal action",
+       "ob": "R",
+       "t": "List",
+       "lst": "DisposalAction",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-CAT-4 Entities",
+     "key": "T-CAT-4",
+     "purpose": "A plain list of the entities in a data asset and how they relate, so a relationship diagram can be drawn from it. The Data architecture and models supplement has a worked example and the diagram it produces.",
+     "when": "Data cataloguing step 'Describe': The asset has an owner.",
+     "who": "Accountable: Data owner. Responsible: Data steward, Catalogue manager. Consulted: Data custodian, Data quality lead or analyst.",
+     "columns": [
+      {
+       "h": "Entity",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Description",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Key attributes",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Related entity",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Relationship (for example, places)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Cardinality (one to one, one to many or many to many)",
+       "ob": "R",
+       "t": "List",
+       "lst": "CardinalityList",
+       "calc": false
+      },
+      {
+       "h": "Optional or mandatory",
+       "ob": "R",
+       "t": "List",
+       "lst": "OptMand",
+       "calc": false
+      },
+      {
+       "h": "Source system",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data dictionary link",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-CAT-3 Annual review",
+     "key": "T-CAT-3",
+     "purpose": "Annual record review",
+     "when": "Data cataloguing step 'Maintain and review': Every 12 months, and whenever an asset or its owner changes.",
+     "who": "Accountable: Data owner. Responsible: Data steward, Catalogue manager. Consulted: Lead policy coordinator.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Still critical (and why)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner and successor confirmed",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Metadata checked against the guidance",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Changes made",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Signed off by (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Asset in your list",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "03-quality.xlsx",
+    "title": "03-quality",
+    "carry": "Copy the asset identifiers and titles from T-CAT-2 into the next workbook's Your assets sheet."
+   },
+   "exports": [
+    "catalogue"
+   ]
+  },
+  {
+   "id": "03-quality",
+   "title": "Data quality templates (T-DQ-1, T-DQ-2, T-DQ-3)",
+   "file": "03-quality.xlsx",
+   "ods": "03-quality.ods",
+   "sheets": [
+    {
+     "name": "Your assets",
+     "key": "ASSETS",
+     "purpose": "List your critical data assets once. The other sheets check every asset identifier against this list.",
+     "when": "First, before any other sheet: copy the list from your ownership register (T-GOV-2) or your catalogue.",
+     "who": "The person filling in the workbook.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-DQ-1 DQ rules",
+     "key": "T-DQ-1",
+     "purpose": "Data quality rule",
+     "when": "Data quality step 'Define rules and targets': Critical data elements are agreed.",
+     "who": "Accountable: Data owner. Responsible: Data steward, Data quality lead or analyst. Consulted: Data users.",
+     "columns": [
+      {
+       "h": "Rule ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data element",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Plain-English rule",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Dimension",
+       "ob": "R",
+       "t": "List",
+       "lst": "Dimensions",
+       "calc": false
+      },
+      {
+       "h": "Test",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Importance (1-4)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale4",
+       "calc": false
+      },
+      {
+       "h": "Impact (1-4)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale4",
+       "calc": false
+      },
+      {
+       "h": "Combined score",
+       "ob": "CALC",
+       "t": "Number",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Target (%)",
+       "ob": "R",
+       "t": "Number",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Date agreed",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-DQ-2 DQ issues",
+     "key": "T-DQ-2",
+     "purpose": "Issue log entry",
+     "when": "Data quality step 'Measure a baseline': Rules and targets are agreed.",
+     "who": "Accountable: Data owner. Responsible: Data steward, Data quality lead or analyst. Consulted: Data custodian.",
+     "columns": [
+      {
+       "h": "Issue ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Date found",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Rule ID",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Records affected",
+       "ob": "R",
+       "t": "Number",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Users or groups affected",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Performance (%)",
+       "ob": "R",
+       "t": "Number",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Target (%)",
+       "ob": "R",
+       "t": "Number",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Band",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Priority",
+       "ob": "R",
+       "t": "List",
+       "lst": "Priority",
+       "calc": false
+      },
+      {
+       "h": "Target resolution date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Root cause",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Action",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Action owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Status",
+       "ob": "R",
+       "t": "List",
+       "lst": "GenericStatus",
+       "calc": false
+      },
+      {
+       "h": "Rule found in DQ rules",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    },
+    {
+     "name": "T-DQ-3 DQ statement",
+     "key": "T-DQ-3",
+     "purpose": "Data quality statement",
+     "when": "Data quality step 'Report openly': Each measurement cycle.",
+     "who": "Accountable: Data owner. Responsible: Data steward, Catalogue manager. Informed: Data governance board, Data users.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Version",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Summary in plain English",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Scores by dimension and trend",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Known issues",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Quality by group where lawful",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Fit for",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Not fit for",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "How to report a problem (form)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset in your list",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "04-strategy.xlsx",
+    "title": "04-strategy",
+    "carry": "Keep the same Your assets list; carry open quality issues into governance's Issues sheet if the board must see them."
+   },
+   "exports": [
+    "tasks"
+   ]
+  },
+  {
+   "id": "04-strategy",
+   "title": "Strategy: capability playbook templates (T-STR-1)",
+   "file": "04-strategy.xlsx",
+   "ods": "04-strategy.ods",
+   "sheets": [
+    {
+     "name": "Your assets",
+     "key": "ASSETS",
+     "purpose": "List your critical data assets once. The other sheets check every asset identifier against this list.",
+     "when": "First, before any other sheet: copy the list from your ownership register (T-GOV-2) or your catalogue.",
+     "who": "The person filling in the workbook.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-STR-1 Prioritisation",
+     "key": "T-STR-1",
+     "purpose": "Critical data asset prioritisation scorecard",
+     "when": "Start: before your first return (STR-1: Rank critical assets by what they make possible)",
+     "who": "Accountable: Chief data officer. Responsible: Lead policy coordinator. Consulted: Data owner, Data governance board.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Reuse value (1 to 5)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale5",
+       "calc": false
+      },
+      {
+       "h": "Outcomes supported",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "People affected",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Effect on inequality if it fails",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Legacy or technical debt risk (1 to 5)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale5",
+       "calc": false
+      },
+      {
+       "h": "Quality risk (1 to 5)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale5",
+       "calc": false
+      },
+      {
+       "h": "Ownership in place (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Total score",
+       "ob": "R",
+       "t": "Number",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Rank",
+       "ob": "CALC",
+       "t": "Number",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Reason",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Agreed by (role or forum)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset in your list",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "05-tools.xlsx",
+    "title": "05-tools",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "05-tools",
+   "title": "Tools: capability playbook templates (T-PRC-1, T-PRC-2, T-PRC-3, T-PRC-4)",
+   "file": "05-tools.xlsx",
+   "ods": "05-tools.ods",
+   "sheets": [
+    {
+     "name": "T-PRC-1 Functional",
+     "key": "T-PRC-1",
+     "purpose": "Functional requirements: part of Tool requirements schedule.",
+     "when": "Start: before your first return (TOOL-1: Map the tools you have against what the policy needs)",
+     "who": "Accountable: Chief data officer. Responsible: ARC, CML. Consulted: Catalogue manager, Data quality lead or analyst.",
+     "columns": [
+      {
+       "h": "Requirement ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Kind of tool",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Requirement",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Priority (MoSCoW)",
+       "ob": "R",
+       "t": "List",
+       "lst": "MoSCoW",
+       "calc": false
+      },
+      {
+       "h": "Weight",
+       "ob": "R",
+       "t": "Number",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "How to prove it",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Capability",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "DAM Policy requirement",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Supplier response",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Supplier evidence",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Score (0 to 4)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale04",
+       "calc": false
+      },
+      {
+       "h": "Evaluator notes",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-PRC-1 Non-functional",
+     "key": "T-PRC-1",
+     "purpose": "Non-functional requirements: part of Tool requirements schedule.",
+     "when": "Start: before your first return (TOOL-1: Map the tools you have against what the policy needs)",
+     "who": "Accountable: Chief data officer. Responsible: ARC, CML. Consulted: Catalogue manager, Data quality lead or analyst.",
+     "columns": [
+      {
+       "h": "Requirement ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Theme",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Requirement",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Priority (MoSCoW)",
+       "ob": "R",
+       "t": "List",
+       "lst": "MoSCoW",
+       "calc": false
+      },
+      {
+       "h": "Weight",
+       "ob": "R",
+       "t": "Number",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "How to prove it",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Supplier response",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Supplier evidence",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Score (0 to 4)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale04",
+       "calc": false
+      },
+      {
+       "h": "Evaluator notes",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-PRC-1 Clauses",
+     "key": "T-PRC-1",
+     "purpose": "Contract clauses: part of Tool requirements schedule.",
+     "when": "Start: before your first return (TOOL-1: Map the tools you have against what the policy needs)",
+     "who": "Accountable: Chief data officer. Responsible: ARC, CML. Consulted: Catalogue manager, Data quality lead or analyst.",
+     "columns": [
+      {
+       "h": "Clause ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Clause",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "What to include",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Why it matters",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Agreed by commercial (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Notes",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-PRC-2 RFI responses",
+     "key": "T-PRC-2",
+     "purpose": "Request for information response form",
+     "when": "Build: before your second return (TOOL-2: Run a request for information with ready-made requirements)",
+     "who": "Accountable: CML. Responsible: ARC. Consulted: Catalogue manager, Data quality lead or analyst, Data steward.",
+     "columns": [
+      {
+       "h": "Section",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Question ID",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Question",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Supplier answer",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Meets the requirement",
+       "ob": "R",
+       "t": "List",
+       "lst": "MeetsReq",
+       "calc": false
+      },
+      {
+       "h": "Roadmap date",
+       "ob": "O",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Evidence offered",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Clarification asked",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Score (0 to 4)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale04",
+       "calc": false
+      },
+      {
+       "h": "Evaluator notes",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-PRC-3 Evaluation",
+     "key": "T-PRC-3",
+     "purpose": "Evaluation and moderation sheet",
+     "when": "Build: before your second return (TOOL-3: Prove it with your own data before you sign)",
+     "who": "Accountable: ARC. Responsible: Catalogue manager, Data quality lead or analyst. Consulted: CML.",
+     "columns": [
+      {
+       "h": "Supplier",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Requirement ID",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Priority (MoSCoW)",
+       "ob": "R",
+       "t": "List",
+       "lst": "MoSCoW",
+       "calc": false
+      },
+      {
+       "h": "Must met (pass or fail)",
+       "ob": "R",
+       "t": "List",
+       "lst": "MustmetList",
+       "calc": false
+      },
+      {
+       "h": "Evaluator 1 score",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale04",
+       "calc": false
+      },
+      {
+       "h": "Evaluator 2 score",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale04",
+       "calc": false
+      },
+      {
+       "h": "Moderated score",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale04",
+       "calc": false
+      },
+      {
+       "h": "Weight",
+       "ob": "R",
+       "t": "Number",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Weighted score",
+       "ob": "CALC",
+       "t": "Number",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Reason for moderated score",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Moderated by (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Found in Functional",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Found in Non-functional",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    },
+    {
+     "name": "T-PRC-4 PoC tests",
+     "key": "T-PRC-4",
+     "purpose": "Proof of concept test log",
+     "when": "Build: before your second return (TOOL-3: Prove it with your own data before you sign)",
+     "who": "Accountable: ARC. Responsible: Catalogue manager, Data quality lead or analyst. Consulted: CML.",
+     "columns": [
+      {
+       "h": "Test ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Requirement ID",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Test carried out",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data used (test copy)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Expected result",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Actual result",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Pass or fail",
+       "ob": "R",
+       "t": "List",
+       "lst": "PassFail",
+       "calc": false
+      },
+      {
+       "h": "Content lost on export",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Tested by (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Evidence location",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Found in Functional",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Found in Non-functional",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "06-risk.xlsx",
+    "title": "06-risk",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "06-risk",
+   "title": "Risk: capability playbook templates (T-RSK-1)",
+   "file": "06-risk.xlsx",
+   "ods": "06-risk.ods",
+   "sheets": [
+    {
+     "name": "Your assets",
+     "key": "ASSETS",
+     "purpose": "List your critical data assets once. The other sheets check every asset identifier against this list.",
+     "when": "First, before any other sheet: copy the list from your ownership register (T-GOV-2) or your catalogue.",
+     "who": "The person filling in the workbook.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-RSK-1 Data risks",
+     "key": "T-RSK-1",
+     "purpose": "Data risk register entry",
+     "when": "Start: before your first return (RISK-1: Record the main risk to each critical asset)",
+     "who": "Accountable: Data owner. Responsible: Data steward. Consulted: Lead policy coordinator. Informed: Data governance board.",
+     "columns": [
+      {
+       "h": "Risk ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Risk: cause",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Risk: event",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Risk: effect",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Kind (availability, accuracy, privacy, security, retention, supplier)",
+       "ob": "R",
+       "t": "List",
+       "lst": "KindList",
+       "calc": false
+      },
+      {
+       "h": "Risk owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Likelihood",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale5",
+       "calc": false
+      },
+      {
+       "h": "Impact",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale5",
+       "calc": false
+      },
+      {
+       "h": "Score",
+       "ob": "CALC",
+       "t": "Number",
+       "lst": null,
+       "calc": true
+      },
+      {
+       "h": "Within appetite (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Controls in place",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Actions",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Action owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Due date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Exception reference",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Last reviewed",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset in your list",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "07-suppliers.xlsx",
+    "title": "07-suppliers",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "07-suppliers",
+   "title": "Suppliers: capability playbook templates (T-SUP-1)",
+   "file": "07-suppliers.xlsx",
+   "ods": "07-suppliers.ods",
+   "sheets": [
+    {
+     "name": "Your assets",
+     "key": "ASSETS",
+     "purpose": "List your critical data assets once. The other sheets check every asset identifier against this list.",
+     "when": "First, before any other sheet: copy the list from your ownership register (T-GOV-2) or your catalogue.",
+     "who": "The person filling in the workbook.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-SUP-1 Third-party data",
+     "key": "T-SUP-1",
+     "purpose": "Third-party data register entry",
+     "when": "Start: before your first return (SUPP-1: Find the critical assets held or supplied by third parties)",
+     "who": "Accountable: Data owner. Responsible: CML. Consulted: Data protection officer, Catalogue manager.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Supplier",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Role (holds, processes, provides)",
+       "ob": "R",
+       "t": "List",
+       "lst": "RoleList",
+       "calc": false
+      },
+      {
+       "h": "Contract reference",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Contract end date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data ownership stated (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Data processing schedule in place (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Return of data and metadata stated (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Last test return date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Gaps",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Action owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Renewal decision due",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset in your list",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "08-skills.xlsx",
+    "title": "08-skills",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "08-skills",
+   "title": "Skills: capability playbook templates (T-SKL-1)",
+   "file": "08-skills.xlsx",
+   "ods": "08-skills.ods",
+   "sheets": [
+    {
+     "name": "T-SKL-1 Skills plan",
+     "key": "T-SKL-1",
+     "purpose": "Data role skills assessment and learning plan",
+     "when": "Start: before your first return (SKILL-1: Check what each data role needs to know)",
+     "who": "Accountable: Chief data officer. Responsible: Lead policy coordinator. Informed: Data owner, Data steward.",
+     "columns": [
+      {
+       "h": "Person (role in published copies)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data role",
+       "ob": "R",
+       "t": "List",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Learning outcome",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Self-rating (1 to 4)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Scale4",
+       "calc": false
+      },
+      {
+       "h": "Gap",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Module or course",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Due date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Completed date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Line manager agreed (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "09-culture.xlsx",
+    "title": "09-culture",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "09-culture",
+   "title": "Culture: capability playbook templates (T-ENG-1)",
+   "file": "09-culture.xlsx",
+   "ods": "09-culture.ods",
+   "sheets": [
+    {
+     "name": "Your assets",
+     "key": "ASSETS",
+     "purpose": "List your critical data assets once. The other sheets check every asset identifier against this list.",
+     "when": "First, before any other sheet: copy the list from your ownership register (T-GOV-2) or your catalogue.",
+     "who": "The person filling in the workbook.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-ENG-1 User feedback",
+     "key": "T-ENG-1",
+     "purpose": "Data user feedback log",
+     "when": "Start: before your first return (CULT-1: Find out who uses each critical asset and what gets in their way)",
+     "who": "Accountable: Data owner. Responsible: Data steward. Consulted: Data users.",
+     "columns": [
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "User group",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Problem or request",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Effect on their work",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Action",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Status",
+       "ob": "R",
+       "t": "List",
+       "lst": "GenericStatus",
+       "calc": false
+      },
+      {
+       "h": "Response sent (date)",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset in your list",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "10-maturity.xlsx",
+    "title": "10-maturity",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "10-maturity",
+   "title": "Maturity: capability playbook templates (T-MAT-1)",
+   "file": "10-maturity.xlsx",
+   "ods": "10-maturity.ods",
+   "sheets": [
+    {
+     "name": "T-MAT-1 Maturity plan",
+     "key": "T-MAT-1",
+     "purpose": "Maturity baseline and improvement plan",
+     "when": "Start: before your first return (MAT-1: Take a baseline)",
+     "who": "Accountable: Chief data officer. Responsible: Lead policy coordinator. Consulted: Data owner, Data steward.",
+     "columns": [
+      {
+       "h": "Strand",
+       "ob": "R",
+       "t": "List",
+       "lst": "Strand",
+       "calc": false
+      },
+      {
+       "h": "Baseline level",
+       "ob": "R",
+       "t": "List",
+       "lst": "MaturityLevel",
+       "calc": false
+      },
+      {
+       "h": "Evidence for baseline",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Target level",
+       "ob": "R",
+       "t": "List",
+       "lst": "MaturityLevel",
+       "calc": false
+      },
+      {
+       "h": "Target date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Actions (playbook activity IDs)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Action owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Checkpoint level at 6 months",
+       "ob": "R",
+       "t": "List",
+       "lst": "MaturityLevel",
+       "calc": false
+      },
+      {
+       "h": "Checkpoint level at 12 months",
+       "ob": "R",
+       "t": "List",
+       "lst": "MaturityLevel",
+       "calc": false
+      },
+      {
+       "h": "Notes",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "11-investment.xlsx",
+    "title": "11-investment",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "11-investment",
+   "title": "Investment: capability playbook templates (T-INV-1)",
+   "file": "11-investment.xlsx",
+   "ods": "11-investment.ods",
+   "sheets": [
+    {
+     "name": "Your assets",
+     "key": "ASSETS",
+     "purpose": "List your critical data assets once. The other sheets check every asset identifier against this list.",
+     "when": "First, before any other sheet: copy the list from your ownership register (T-GOV-2) or your catalogue.",
+     "who": "The person filling in the workbook.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-INV-1 Business case",
+     "key": "T-INV-1",
+     "purpose": "Data assets section for a business case",
+     "when": "Start: before your first return (INV-1: Name the critical assets in every business case)",
+     "who": "Accountable: Senior responsible owner. Responsible: PDM. Consulted: Data owner, Chief data officer.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Created or changed or depends on",
+       "ob": "R",
+       "t": "List",
+       "lst": "ProgRel",
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Catalogue record",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Current cost of the problem",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Benefit expected",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Measure",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Baseline",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Target",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Benefit owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Risk if not done",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset in your list",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "12-assurance.xlsx",
+    "title": "12-assurance",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "12-assurance",
+   "title": "Assurance: capability playbook templates (T-ASR-1)",
+   "file": "12-assurance.xlsx",
+   "ods": "12-assurance.ods",
+   "sheets": [
+    {
+     "name": "T-ASR-1 Checkpoints",
+     "key": "T-ASR-1",
+     "purpose": "Data asset checkpoint questions",
+     "when": "Start: before your first return (ASSR-1: Add data asset questions to existing checkpoints)",
+     "who": "Accountable: Programme office and assurance. Responsible: Lead policy coordinator. Consulted: ARC. Informed: Senior responsible owner.",
+     "columns": [
+      {
+       "h": "Checkpoint (spend control or gate or service assessment)",
+       "ob": "R",
+       "t": "List",
+       "lst": "CheckpointList",
+       "calc": false
+      },
+      {
+       "h": "Programme",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Critical assets created or changed or retired",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner named for each (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Catalogue record for each (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Quality plan for each (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Migration and exit planned (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Evidence seen",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Finding",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Action",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Action owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Due date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "13-legacy.xlsx",
+    "title": "13-legacy",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "13-legacy",
+   "title": "Legacy: capability playbook templates (T-LEG-1)",
+   "file": "13-legacy.xlsx",
+   "ods": "13-legacy.ods",
+   "sheets": [
+    {
+     "name": "Your assets",
+     "key": "ASSETS",
+     "purpose": "List your critical data assets once. The other sheets check every asset identifier against this list.",
+     "when": "First, before any other sheet: copy the list from your ownership register (T-GOV-2) or your catalogue.",
+     "who": "The person filling in the workbook.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-LEG-1 Assets",
+     "key": "T-LEG-1",
+     "purpose": "Assets in the system: part of Legacy exit and migration plan.",
+     "when": "Start: before your first return (LEG-1: List the critical assets in each legacy system)",
+     "who": "Accountable: Data owner. Responsible: Data migration lead, Data custodian. Consulted: Catalogue manager.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Downstream dependants",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Must be kept (records or legal)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Disposition (migrate, archive, dispose)",
+       "ob": "R",
+       "t": "List",
+       "lst": "DispositionList",
+       "calc": false
+      },
+      {
+       "h": "Target system",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset in your list",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    },
+    {
+     "name": "T-LEG-1 Reconciliation",
+     "key": "T-LEG-1",
+     "purpose": "Reconciliation: part of Legacy exit and migration plan.",
+     "when": "Start: before your first return (LEG-1: List the critical assets in each legacy system)",
+     "who": "Accountable: Data owner. Responsible: Data migration lead, Data custodian. Consulted: Catalogue manager.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Check",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Old value",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "New value",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Difference",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Decision",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Decided by (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset in your list",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    },
+    {
+     "name": "T-LEG-1 Switch-off",
+     "key": "T-LEG-1",
+     "purpose": "Switch-off checklist: part of Legacy exit and migration plan.",
+     "when": "Start: before your first return (LEG-1: List the critical assets in each legacy system)",
+     "who": "Accountable: Data owner. Responsible: Data migration lead, Data custodian. Consulted: Catalogue manager.",
+     "columns": [
+      {
+       "h": "Item",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Done (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Evidence",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Signed off by (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "14-handover.xlsx",
+    "title": "14-handover",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "14-handover",
+   "title": "Handover: capability playbook templates (T-HND-1)",
+   "file": "14-handover.xlsx",
+   "ods": "14-handover.ods",
+   "sheets": [
+    {
+     "name": "Your assets",
+     "key": "ASSETS",
+     "purpose": "List your critical data assets once. The other sheets check every asset identifier against this list.",
+     "when": "First, before any other sheet: copy the list from your ownership register (T-GOV-2) or your catalogue.",
+     "who": "The person filling in the workbook.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset title",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Data owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-HND-1 Handover",
+     "key": "T-HND-1",
+     "purpose": "Handover to business as usual checklist",
+     "when": "Start: before your first return (HAND-1: Name the business-as-usual owner early)",
+     "who": "Accountable: Senior responsible owner. Responsible: PDM, Data owner.",
+     "columns": [
+      {
+       "h": "Asset identifier",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Business-as-usual owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Steward (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Catalogue record current (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Quality plan in place (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Risks transferred (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Contracts and licences transferred (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Documentation and runbooks (location)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Budget for the yearly cycle (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Open issues",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Signed by receiving owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Asset in your list",
+       "ob": "CALC",
+       "t": "Text",
+       "lst": null,
+       "calc": true
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "15-benefits.xlsx",
+    "title": "15-benefits",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "15-benefits",
+   "title": "Benefits: capability playbook templates (T-BEN-1)",
+   "file": "15-benefits.xlsx",
+   "ods": "15-benefits.ods",
+   "sheets": [
+    {
+     "name": "T-BEN-1 Benefits",
+     "key": "T-BEN-1",
+     "purpose": "Benefits register",
+     "when": "Start: before your first return (BEN-1: Pick a few measures and record the baseline)",
+     "who": "Accountable: Senior responsible owner. Responsible: PDM. Consulted: Data owner.",
+     "columns": [
+      {
+       "h": "Benefit ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Benefit",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Measure",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "How measured",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Baseline",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Baseline date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Target",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Target date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Measurement frequency",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Latest value",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Benefit owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Assets involved",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Notes",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "16-exit.xlsx",
+    "title": "16-exit",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "16-exit",
+   "title": "Exit: capability playbook templates (T-EXT-1)",
+   "file": "16-exit.xlsx",
+   "ods": "16-exit.ods",
+   "sheets": [
+    {
+     "name": "T-EXT-1 Exit plan",
+     "key": "T-EXT-1",
+     "purpose": "Exit and portability plan",
+     "when": "Start: before your first return (EXIT-1: Ask three questions of every new system)",
+     "who": "Accountable: ARC. Consulted: CML, Data owner.",
+     "columns": [
+      {
+       "h": "System",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Critical assets held",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Export formats",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Schema published (location)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Last full export test",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Content lost in test",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Steps to exit",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Time to exit",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Cost to exit",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "In contract (yes or no)",
+       "ob": "R",
+       "t": "List",
+       "lst": "YesNo2",
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Next test due",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "17-leading.xlsx",
+    "title": "17-leading",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "17-leading",
+   "title": "Leading data asset management: your first year (T-LDR-1, T-LDR-2)",
+   "file": "17-leading.xlsx",
+   "ods": "17-leading.ods",
+   "sheets": [
+    {
+     "name": "T-LDR-1 Aims",
+     "key": "T-LDR-1",
+     "purpose": "Aims: part of Capability plan for the first year.",
+     "when": "Your first year leading data asset management: plan at the start, review at 30, 60 and 90 days, 6 and 12 months.",
+     "who": "The person leading the capability, with their sponsor.",
+     "columns": [
+      {
+       "h": "Priority (MoSCoW)",
+       "ob": "R",
+       "t": "List",
+       "lst": "MoSCoW",
+       "calc": false
+      },
+      {
+       "h": "Aim",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Outcome",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Capabilities",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-LDR-1 Outcomes",
+     "key": "T-LDR-1",
+     "purpose": "Outcomes and targets: part of Capability plan for the first year.",
+     "when": "Your first year leading data asset management: plan at the start, review at 30, 60 and 90 days, 6 and 12 months.",
+     "who": "The person leading the capability, with their sponsor.",
+     "columns": [
+      {
+       "h": "Outcome ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Outcome",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Indicator",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Baseline",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Target",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Target date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Maturity strand",
+       "ob": "R",
+       "t": "List",
+       "lst": "Strand",
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-LDR-1 Plan",
+     "key": "T-LDR-1",
+     "purpose": "Plan: part of Capability plan for the first year.",
+     "when": "Your first year leading data asset management: plan at the start, review at 30, 60 and 90 days, 6 and 12 months.",
+     "who": "The person leading the capability, with their sponsor.",
+     "columns": [
+      {
+       "h": "Checkpoint (30, 60, 90 days, 6 or 12 months)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Checkpoint",
+       "calc": false
+      },
+      {
+       "h": "Action",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Playbook activity ID",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Due date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Status",
+       "ob": "R",
+       "t": "List",
+       "lst": "GenericStatus",
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-LDR-1 Maturity",
+     "key": "T-LDR-1",
+     "purpose": "Maturity: part of Capability plan for the first year.",
+     "when": "Your first year leading data asset management: plan at the start, review at 30, 60 and 90 days, 6 and 12 months.",
+     "who": "The person leading the capability, with their sponsor.",
+     "columns": [
+      {
+       "h": "Strand",
+       "ob": "R",
+       "t": "List",
+       "lst": "Strand",
+       "calc": false
+      },
+      {
+       "h": "Baseline level",
+       "ob": "R",
+       "t": "List",
+       "lst": "MaturityLevel",
+       "calc": false
+      },
+      {
+       "h": "Target at 90 days",
+       "ob": "R",
+       "t": "List",
+       "lst": "MaturityLevel",
+       "calc": false
+      },
+      {
+       "h": "Target at 6 months",
+       "ob": "R",
+       "t": "List",
+       "lst": "MaturityLevel",
+       "calc": false
+      },
+      {
+       "h": "Target at 12 months",
+       "ob": "R",
+       "t": "List",
+       "lst": "MaturityLevel",
+       "calc": false
+      },
+      {
+       "h": "Evidence",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-LDR-1 Risks",
+     "key": "T-LDR-1",
+     "purpose": "Risks: part of Capability plan for the first year.",
+     "when": "Your first year leading data asset management: plan at the start, review at 30, 60 and 90 days, 6 and 12 months.",
+     "who": "The person leading the capability, with their sponsor.",
+     "columns": [
+      {
+       "h": "Risk",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Action",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Due date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-LDR-2 Checkpoint review",
+     "key": "T-LDR-2",
+     "purpose": "Checkpoint review record",
+     "when": "Your first year leading data asset management: plan at the start, review at 30, 60 and 90 days, 6 and 12 months.",
+     "who": "The person leading the capability, with their sponsor.",
+     "columns": [
+      {
+       "h": "Checkpoint",
+       "ob": "R",
+       "t": "List",
+       "lst": "Checkpoint",
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Strand",
+       "ob": "R",
+       "t": "List",
+       "lst": "Strand",
+       "calc": false
+      },
+      {
+       "h": "Level at last checkpoint",
+       "ob": "R",
+       "t": "List",
+       "lst": "MaturityLevel",
+       "calc": false
+      },
+      {
+       "h": "Level now",
+       "ob": "R",
+       "t": "List",
+       "lst": "MaturityLevel",
+       "calc": false
+      },
+      {
+       "h": "Evidence",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "What worked",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "What did not",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Decision (continue or change or stop)",
+       "ob": "R",
+       "t": "List",
+       "lst": "DecisionList",
+       "calc": false
+      },
+      {
+       "h": "Actions",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Reviewed by (role or forum)",
+       "ob": "R",
+       "t": "Text",
+       "lst": "Roles",
+       "calc": false
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "18-learning.xlsx",
+    "title": "18-learning",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "18-learning",
+   "title": "Learning and CPD log (T-LRN-1)",
+   "file": "18-learning.xlsx",
+   "ods": "18-learning.ods",
+   "sheets": [
+    {
+     "name": "T-LRN-1 CPD log",
+     "key": "T-LRN-1",
+     "purpose": "CPD and learning log",
+     "when": "Whenever you finish a module, course or piece of practice.",
+     "who": "You, with your line manager.",
+     "columns": [
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Activity (module or source)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Kind (course or reading or practice or teaching)",
+       "ob": "R",
+       "t": "List",
+       "lst": "KindListTLRN1",
+       "calc": false
+      },
+      {
+       "h": "Hours",
+       "ob": "R",
+       "t": "Number",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "What I learned",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "How I applied it at work",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Evidence (location)",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Skill or role it supports",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Certification or scheme it counts towards",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Refresher due",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    }
+   ],
+   "next": {
+    "file": "19-taxonomy-and-reference-data.xlsx",
+    "title": "19-taxonomy-and-reference-data",
+    "carry": "Copy your Your assets list into the next workbook."
+   },
+   "exports": []
+  },
+  {
+   "id": "19-taxonomy-and-reference-data",
+   "title": "Taxonomy and reference data (proposed) (T-TAX-1, T-TAX-2)",
+   "file": "19-taxonomy-and-reference-data.xlsx",
+   "ods": "19-taxonomy-and-reference-data.ods",
+   "sheets": [
+    {
+     "name": "T-TAX-1 Evaluation",
+     "key": "T-TAX-1",
+     "purpose": "Score a taxonomy, code list or reference data set against the 11 principles of the Taxonomy Best Practice Framework before it is endorsed for use across government.",
+     "when": "Before proposing a taxonomy or reference data set for cross-government endorsement, or when reviewing one already in use.",
+     "who": "A task and finish group, with the custodian.",
+     "columns": [
+      {
+       "h": "Principle",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "What the principle asks",
+       "ob": "O",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "RAG",
+       "ob": "M",
+       "t": "List",
+       "lst": "RAG",
+       "calc": false
+      },
+      {
+       "h": "Explanation and evidence",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Next steps",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Assessed by (role)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Date",
+       "ob": "R",
+       "t": "Date",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    },
+    {
+     "name": "T-TAX-2 Registry entry",
+     "key": "T-TAX-2",
+     "purpose": "One row per taxonomy, code list or reference data set: what it is for, how its values are constrained and changed, who looks after it and where to get it.",
+     "when": "When a taxonomy or reference data set is proposed for endorsement, and whenever its custodian, change policy or location changes.",
+     "who": "The custodian, with the governance group that endorses it.",
+     "columns": [
+      {
+       "h": "Registry ID",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Name",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Kind",
+       "ob": "M",
+       "t": "List",
+       "lst": "KindTaxRef",
+       "calc": false
+      },
+      {
+       "h": "Scope and purpose",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Fields and constraints",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Change policy",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "How to propose a change",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Custodian (role or organisation)",
+       "ob": "M",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Owner (role)",
+       "ob": "R",
+       "t": "List",
+       "lst": "Roles",
+       "calc": false
+      },
+      {
+       "h": "Human-readable location",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Machine-readable location",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "How users hear about changes",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Licence",
+       "ob": "R",
+       "t": "List",
+       "lst": "Licences",
+       "calc": false
+      },
+      {
+       "h": "Version",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Status",
+       "ob": "M",
+       "t": "List",
+       "lst": "RegStatus",
+       "calc": false
+      },
+      {
+       "h": "Evaluation reference",
+       "ob": "R",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      },
+      {
+       "h": "Thesaurus or synonyms",
+       "ob": "O",
+       "t": "Text",
+       "lst": null,
+       "calc": false
+      }
+     ]
+    }
+   ],
+   "next": null,
+   "exports": []
+  }
+ ],
+ "codes": {
+  "access-rights": [
+   {
+    "code": "open",
+    "label": "Open",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/access-rights/open"
+   },
+   {
+    "code": "commercial",
+    "label": "Commercial",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/access-rights/commercial"
+   },
+   {
+    "code": "internal",
+    "label": "Internal to the public sector",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/access-rights/internal"
+   }
+  ],
+  "security-classification": [
+   {
+    "code": "official",
+    "label": "OFFICIAL",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/security-classification/official"
+   },
+   {
+    "code": "official-sensitive",
+    "label": "OFFICIAL-SENSITIVE",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/security-classification/official-sensitive"
+   },
+   {
+    "code": "secret",
+    "label": "SECRET",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/security-classification/secret"
+   },
+   {
+    "code": "top-secret",
+    "label": "TOP SECRET",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/security-classification/top-secret"
+   }
+  ],
+  "personal-data": [
+   {
+    "code": "none",
+    "label": "No personal data",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/personal-data/none"
+   },
+   {
+    "code": "personal",
+    "label": "Personal data",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/personal-data/personal"
+   },
+   {
+    "code": "pseudonymised",
+    "label": "Pseudonymised",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/personal-data/pseudonymised"
+   },
+   {
+    "code": "anonymised",
+    "label": "Anonymised",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/personal-data/anonymised"
+   },
+   {
+    "code": "unknown",
+    "label": "Not yet known",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/personal-data/unknown"
+   }
+  ],
+  "licences": [
+   {
+    "code": "ogl-3",
+    "label": "Open Government Licence v3.0",
+    "iri": "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+   },
+   {
+    "code": "ncgl-2",
+    "label": "Non-Commercial Government Licence v2.0",
+    "iri": "http://www.nationalarchives.gov.uk/doc/non-commercial-government-licence/version/2/"
+   },
+   {
+    "code": "opl-3",
+    "label": "Open Parliament Licence v3.0",
+    "iri": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/"
+   },
+   {
+    "code": "cc-by-4",
+    "label": "Creative Commons Attribution 4.0",
+    "iri": "https://creativecommons.org/licenses/by/4.0/"
+   },
+   {
+    "code": "cc0",
+    "label": "Creative Commons Zero 1.0",
+    "iri": "https://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   {
+    "code": "data-sharing-agreement-required",
+    "label": "Data sharing agreement required",
+    "iri": "https://w3id.org/dcat-ap-uk/codelist/licences/data-sharing-agreement-required"
+   }
+  ],
+  "frequency": [
+   {
+    "code": "CONT",
+    "label": "Continuously updated",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/CONT"
+   },
+   {
+    "code": "DAILY",
+    "label": "Daily",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/DAILY"
+   },
+   {
+    "code": "WEEKLY",
+    "label": "Weekly",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/WEEKLY"
+   },
+   {
+    "code": "WEEKLY_2",
+    "label": "Twice a week",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/WEEKLY_2"
+   },
+   {
+    "code": "WEEKLY_3",
+    "label": "Three times a week",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/WEEKLY_3"
+   },
+   {
+    "code": "BIWEEKLY",
+    "label": "Every two weeks",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/BIWEEKLY"
+   },
+   {
+    "code": "MONTHLY",
+    "label": "Monthly",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/MONTHLY"
+   },
+   {
+    "code": "MONTHLY_2",
+    "label": "Twice a month",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/MONTHLY_2"
+   },
+   {
+    "code": "MONTHLY_3",
+    "label": "Three times a month",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/MONTHLY_3"
+   },
+   {
+    "code": "BIMONTHLY",
+    "label": "Every two months",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/BIMONTHLY"
+   },
+   {
+    "code": "QUARTERLY",
+    "label": "Quarterly",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/QUARTERLY"
+   },
+   {
+    "code": "ANNUAL_3",
+    "label": "Three times a year",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/ANNUAL_3"
+   },
+   {
+    "code": "ANNUAL_2",
+    "label": "Twice a year",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/ANNUAL_2"
+   },
+   {
+    "code": "ANNUAL",
+    "label": "Every year",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/ANNUAL"
+   },
+   {
+    "code": "BIENNIAL",
+    "label": "Every two years",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/BIENNIAL"
+   },
+   {
+    "code": "TRIENNIAL",
+    "label": "Every three years",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/TRIENNIAL"
+   },
+   {
+    "code": "IRREG",
+    "label": "Irregularly",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/IRREG"
+   },
+   {
+    "code": "NEVER",
+    "label": "Never",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/NEVER"
+   },
+   {
+    "code": "OTHER",
+    "label": "Other",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/OTHER"
+   },
+   {
+    "code": "UNKNOWN",
+    "label": "Not known",
+    "iri": "http://publications.europa.eu/resource/authority/frequency/UNKNOWN"
+   }
+  ]
+ }
+}
