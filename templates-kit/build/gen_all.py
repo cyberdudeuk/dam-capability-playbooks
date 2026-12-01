@@ -7,15 +7,40 @@ RULES so the Data dictionary can say why a column became a drop-down, a date or 
 
 Usage: python3 gen_all.py PLAYBOOKS_REPO OUT_DIR   (writes spec_<group>.py modules, one per workbook)
 """
-import csv, json, re, sys, os, pprint
+import csv, io, json, re, sys, os
 DCAT_DIR = os.environ.get("DCAT_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vendor", "dcat-ap-uk"))
 import yaml, copy
 import tgov_spec as G
+def _rd(path, enc="utf-8"):
+    """Read a whole text file and close it (CodeQL: file not always closed)."""
+    with open(path, encoding=enc) as fh:
+        return fh.read()
+
+
+def _wr(path, text, enc="utf-8"):
+    with open(path, "w", encoding=enc) as fh:
+        fh.write(text)
+
+
+def _py(obj, ind=0):
+    """Python source for specs. Unlike pprint, never splits a long string into adjacent literals,
+    which read as a missing comma (CodeQL: implicit string concatenation in a list)."""
+    nxt = " " * (ind + 1)
+    if isinstance(obj, dict):
+        if not obj: return "{}"
+        items = sorted(obj.items()) if all(isinstance(k, str) for k in obj) else obj.items()   # keys sorted, as pprint did
+        return "{\n" + ",\n".join(f"{nxt}{k!r}: {_py(v, ind + 1)}" for k, v in items) + "}"
+    if isinstance(obj, (list, tuple)):
+        if not obj: return "[]" if isinstance(obj, list) else "()"
+        if all(not isinstance(x, (dict, list, tuple)) for x in obj) and len(repr(obj)) < 160: return repr(obj)
+        o, c = ("[", "]") if isinstance(obj, list) else ("(", ",)" if len(obj) == 1 else ")")
+        return o + "\n" + ",\n".join(nxt + _py(x, ind + 1) for x in obj) + c
+    return repr(obj)
 
 REPO, OUTDIR = sys.argv[1], sys.argv[2]
-P = yaml.safe_load(open(f"{REPO}/content/playbooks.yaml", encoding="utf-8"))
-CP = yaml.safe_load(open(f"{REPO}/content/capability-playbooks.yaml", encoding="utf-8"))
-MD = {r["property"]: r for r in csv.DictReader(open(os.environ.get("PB_DATA", "") + "/metadata-dictionary.csv", encoding="utf-8"))} \
+P = yaml.safe_load(_rd(f"{REPO}/content/playbooks.yaml"))
+CP = yaml.safe_load(_rd(f"{REPO}/content/capability-playbooks.yaml"))
+MD = {r["property"]: r for r in csv.DictReader(io.StringIO(_rd(os.environ.get("PB_DATA", "") + "/metadata-dictionary.csv")))} \
     if os.path.exists(os.environ.get("PB_DATA", "") + "/metadata-dictionary.csv") else {}
 
 PB = G.PB
@@ -110,10 +135,10 @@ GLOSS_FOR = {"Owner (role)": "Data owner", "Purpose (one or more of seven)": "Pu
              "Data element": "Critical data element", "Band": "Issues framework", "Priority": "Issues framework"}
 
 DCAT_LABEL = {}
-DCAT_PROPS = set(re.findall(r'id="p-([A-Za-z]+)"', open(os.path.join(DCAT_DIR, "properties-anchors.txt"), encoding="utf-8").read()))
-for _r in csv.DictReader(open(os.path.join(DCAT_DIR, "data-dictionary.csv"), encoding="utf-8")):
+DCAT_PROPS = set(re.findall(r'id="p-([A-Za-z]+)"', _rd(os.path.join(DCAT_DIR, "properties-anchors.txt"))))
+for _r in csv.DictReader(io.StringIO(_rd(os.path.join(DCAT_DIR, "data-dictionary.csv")))):
     DCAT_LABEL.setdefault(_r["property"], _r["label"])
-_ex = list(csv.reader(open(os.environ.get("PB_DATA", "") + "/templates/T-CAT-4-example.csv", encoding="utf-8"))) if os.path.exists(os.environ.get("PB_DATA", "") + "/templates/T-CAT-4-example.csv") else []
+_ex = list(csv.reader(io.StringIO(_rd(os.environ.get("PB_DATA", "") + "/templates/T-CAT-4-example.csv")))) if os.path.exists(os.environ.get("PB_DATA", "") + "/templates/T-CAT-4-example.csv") else []
 CAT4_EX = {}
 if len(_ex) > 2:   # the second worked row (Case) shows a relationship
     _row = dict(zip(_ex[0], _ex[2], strict=True))
@@ -262,8 +287,8 @@ SUBSHORT = {"Functional requirements": "Functional", "Non-functional requirement
             "Aims": "Aims", "Outcomes and targets": "Outcomes", "Plan": "Plan", "Maturity": "Maturity", "Risks": "Risks"}
 
 CAT2_ADD = ["publisher", "accrualPeriodicity", "personalData"]
-EXTRA_LISTS["Frequency"] = ([r["label"] for r in csv.DictReader(open(os.path.join(DCAT_DIR, "codelists.csv"), encoding="utf-8")) if r["codelist"] == "frequency"], "V", "DCAT-AP UK frequency code list.", G.dcat_cl("frequency"))
-EXTRA_LISTS["PersonalData"] = ([r["label"] for r in csv.DictReader(open(os.path.join(DCAT_DIR, "codelists.csv"), encoding="utf-8")) if r["codelist"] == "personal-data"], "V", "DCAT-AP UK personal-data code list.", G.dcat_cl("personal-data"))
+EXTRA_LISTS["Frequency"] = ([r["label"] for r in csv.DictReader(io.StringIO(_rd(os.path.join(DCAT_DIR, "codelists.csv")))) if r["codelist"] == "frequency"], "V", "DCAT-AP UK frequency code list.", G.dcat_cl("frequency"))
+EXTRA_LISTS["PersonalData"] = ([r["label"] for r in csv.DictReader(io.StringIO(_rd(os.path.join(DCAT_DIR, "codelists.csv")))) if r["codelist"] == "personal-data"], "V", "DCAT-AP UK personal-data code list.", G.dcat_cl("personal-data"))
 def cat2_added():
     out = []
     for key, lst, ex, d in (("publisher", None, "Department for Digital, Culture, Media and Sport", "The organisation responsible for making the asset available. Mandatory in DCAT-AP UK."),
@@ -359,8 +384,8 @@ def emit(group, sheets, title, include_tgov):
     lists = {k: v for k, v in lists.items() if k in used or k in ("CadenceMonths", "AgentRole", "Cadence")}
     terms = sorted({*G.GLOSSARY_TERMS, "purpose", "scope-tests", "cde", "dimension", "moscow", "issues-framework", "dq-statement", "dqv", "data-contract", "rfi", "tender", "poc", "exit-plan", "cpd", "maturity"})
     how = {s["name"]: HOW[s["name"]] for s in sheets if s["name"] in HOW}
-    mod = f"# generated by gen_all.py from the playbooks repository; do not edit\nfrom tgov_spec import *  # noqa: F403 -- every spec shares the governance constants (HUB, PB, GOV, DCAT, GLOSSARY, LISTS)\nimport tgov_spec as _G\nTITLE = {title!r}\nSHEETS = {pprint.pformat(allsheets, width=200)}\nLISTS = {pprint.pformat(lists, width=200)}\nGLOSSARY_TERMS = {terms!r}\nHOW = {pprint.pformat(how, width=200)}\n"
-    open(os.path.join(OUTDIR, f"spec_{group.replace('-', '_')}.py"), "w", encoding="utf-8").write(mod)
+    mod = f"# generated by gen_all.py from the playbooks repository; do not edit\nfrom tgov_spec import DCAT, GLOSSARY, GOV, HUB, PB, PB_GLOSSARY_CSV  # noqa: F401 -- read by the builder as S.<name>\nimport tgov_spec as _G\nTITLE = {title!r}\nSHEETS = {_py(allsheets)}\nLISTS = {_py(lists)}\nGLOSSARY_TERMS = {terms!r}\nHOW = {_py(how)}\n"
+    _wr(os.path.join(OUTDIR, f"spec_{group.replace('-', '_')}.py"), mod)
     return len(allsheets), sum(len(s["fields"]) for s in allsheets)
 
 os.makedirs(OUTDIR, exist_ok=True)
@@ -472,10 +497,10 @@ def emit2(group, sheets):
         pid, short = next(v for t, v in CPB_OF.items() if any(s["key"] == t for s in sheets))
         title = f"{short}: capability playbook templates"
     title += " (" + ", ".join(sorted({s["key"] for s in allsheets if s["key"] != "ASSETS"})) + ")"
-    mod = (f"# generated by gen_all.py from the playbooks repository; do not edit\nfrom tgov_spec import *  # noqa: F403 -- every spec shares the governance constants (HUB, PB, GOV, DCAT, GLOSSARY, LISTS)\nTITLE = {title!r}\nGROUP = {group!r}\n"
-           f"SHEETS = {pprint.pformat(allsheets, width=200)}\nLISTS = {pprint.pformat(lists, width=200)}\nGLOSSARY_TERMS = {terms!r}\nHOW = {pprint.pformat(how, width=200)}\n"
+    mod = (f"# generated by gen_all.py from the playbooks repository; do not edit\nfrom tgov_spec import DCAT, GLOSSARY, GOV, HUB, PB, PB_GLOSSARY_CSV  # noqa: F401 -- read by the builder as S.<name>\nTITLE = {title!r}\nGROUP = {group!r}\n"
+           f"SHEETS = {_py(allsheets)}\nLISTS = {_py(lists)}\nGLOSSARY_TERMS = {terms!r}\nHOW = {_py(how)}\n"
            f"EXPORTS = {EXPORTS.get(group, [])!r}\nNEXT_WORKBOOK = {NEXT_WB.get(group)!r}\n")
-    open(os.path.join(OUTDIR, f"spec_{group.replace('-', '_')}.py"), "w", encoding="utf-8").write(mod)
+    _wr(os.path.join(OUTDIR, f"spec_{group.replace('-', '_')}.py"), mod)
     return title, len(allsheets), sum(len(s["fields"]) for s in allsheets)
 for f_ in os.listdir(OUTDIR):
     if f_.startswith("spec_"): os.remove(os.path.join(OUTDIR, f_))
@@ -483,6 +508,5 @@ GROUPS.update(GROUPS_EXTRA)
 WB_ORDER[:] = sorted(GROUPS)
 NEXT_WB.clear(); NEXT_WB.update({g: dict(file=f"{WB_ORDER[i + 1]}.xlsx", title=WB_ORDER[i + 1], carry=CARRY.get(g, "Copy your Your assets list into the next workbook.")) for i, g in enumerate(WB_ORDER[:-1])})
 report = {g: emit2(g, copy.deepcopy(GROUPS[g])) for g in sorted(GROUPS)}
-json.dump({"report": report, "rules": {"splits": list(SPLITS), "special": list(SPECIAL_ENUM), "calc": [list(k) for k in CALC]}},
-          open(os.path.join(OUTDIR, "gen_report.json"), "w"), indent=1)
+_wr(os.path.join(OUTDIR, "gen_report.json"), json.dumps({"report": report, "rules": {"splits": list(SPLITS), "special": list(SPECIAL_ENUM), "calc": [list(k) for k in CALC]}}, indent=1))
 for g, v in report.items(): print(g, v)

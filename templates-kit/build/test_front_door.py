@@ -1,4 +1,4 @@
-import os, sys, subprocess, socket, time, atexit
+import os, sys, subprocess, socket, time, atexit, pathlib
 # defect S1 (1 Dec 2026): the test needed a server started by hand, which the README did not say.
 # It now serves KIT_DIR itself on PORT unless something is already listening there.
 _PORT = int(os.environ.get("PORT", "8765"))
@@ -24,7 +24,7 @@ async def main():
         await pg.select_option("#tgt-wb", "02-cataloguing"); await pg.select_option("#tgt-sheet", "T-CAT-2 Catalogue record")
         async with pg.expect_download() as dl:
             await pg.click("#go"); await pg.click("text=Download the rows (CSV)")
-        path = await (await dl.value).path(); rows = list(csv.reader(io.StringIO(open(path, encoding="utf-8-sig").read())))
+        path = await (await dl.value).path(); rows = list(csv.reader(io.StringIO(pathlib.Path(path).read_text(encoding="utf-8-sig"))))
         h = rows[0]; r1 = dict(zip(h, rows[1], strict=True)); r2 = dict(zip(h, rows[2], strict=True))
         exp = {"Title (title)": "Outpatient attendances", "Identifier (identifier)": "A-1", "Access rights (accessRights)": "Internal to the public sector",
                "Security classification (securityClassification)": "OFFICIAL", "Personal data (personalData)": "Pseudonymised",
@@ -36,14 +36,14 @@ async def main():
         out = await pg.inner_text("#prefill-out"); res.append(("missing musts reported", "Still to fill in" in out))
         # handoff between workbooks: a Your assets list from the governance ownership sheet saved as CSV (banner rows above the header)
         own = "Data governance templates,,\nOne row per asset,,\n,,\n,,\nExample of a filled-in row,,\nDHSC-CDA-0042,Outpatient attendances,Hybrid model\nAsset identifier,Asset title,Ownership option\nA-1,Outpatients,Hybrid model\nA-2,Prescriptions,IAO model\n"
-        open("/tmp/own.csv", "w").write(own)
+        pathlib.Path("/tmp/own.csv").write_text(own)
         await pg.set_input_files("#src-file", "/tmp/own.csv"); await pg.select_option("#tgt-wb", "06-risk"); await pg.select_option("#tgt-sheet", "Your assets")
         async with pg.expect_download() as dl2:
             await pg.click("#go"); await pg.click("text=Download the rows (CSV)")
-        rows2 = list(csv.reader(open(await (await dl2.value).path(), encoding="utf-8-sig")))
+        rows2 = list(csv.reader(io.StringIO(pathlib.Path(await (await dl2.value).path()).read_text(encoding="utf-8-sig"))))
         res.append(("handoff: banner rows skipped, header found", rows2[1][:2] == ["A-1", "Outpatients"] and len(rows2) == 3 or rows2))
         # XSS: a script in a cell must stay text
-        open("/tmp/x.csv", "w").write("Asset identifier,Asset title\n<img src=x onerror=alert(1)>,t\n")
+        pathlib.Path("/tmp/x.csv").write_text("Asset identifier,Asset title\n<img src=x onerror=alert(1)>,t\n")
         await pg.set_input_files("#src-file", "/tmp/x.csv"); await pg.click("#go"); await pg.click("summary")
         res.append(("no element injected from file content", await pg.locator("#prefill-out img").count() == 0))
         await pg.set_viewport_size({"width": 390, "height": 844}); await pg.screenshot(path="/tmp/fd_mobile.png", full_page=False)

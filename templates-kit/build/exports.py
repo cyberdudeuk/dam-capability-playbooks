@@ -5,7 +5,16 @@ catalogue: the catalogue record sheet (T-CAT-2) laid out as DCAT-AP UK's import 
 tasks:     actions and issues laid out for Jira, Azure Boards or a generic task list (Microsoft Lists, Planner via Excel, others).
 Every value is a formula over the sheet people fill in, so the export is never retyped and never out of date.
 """
-import csv, json, os
+import csv, io, json, os
+def _rd(path, enc="utf-8"):
+    """Read a whole text file and close it (CodeQL: file not always closed)."""
+    with open(path, encoding=enc) as fh:
+        return fh.read()
+
+
+def _wr(path, text, enc="utf-8"):
+    with open(path, "w", encoding=enc) as fh:
+        fh.write(text)
 DCAT_DIR = os.environ.get("DCAT_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vendor", "dcat-ap-uk"))
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
@@ -38,7 +47,7 @@ def tool_header(tool_map, prop):
     return f"{other}.{prop}"
 
 def catalogue(wb, src_name, font, fill, BOX, WRAP, link, banner, FIRST=8, LAST=207):
-    tools = json.load(open(os.path.join(os.path.dirname(__file__), "crosswalk.json")))
+    tools = json.loads(_rd(os.path.join(os.path.dirname(__file__), "crosswalk.json")))
     # Crosswalk sheet: one row per export column, one column per tool, headers pre-resolved from the published crosswalks
     X = wb.create_sheet("Tool crosswalk")
     banner(X, "Catalogue tool crosswalk", "Which field each DCAT-AP UK property becomes in each catalogue tool, from DCAT-AP UK's published crosswalks. Used by the export sheet; do not edit.", 6)
@@ -56,7 +65,7 @@ def catalogue(wb, src_name, font, fill, BOX, WRAP, link, banner, FIRST=8, LAST=2
     X.column_dimensions["A"].width = 24
     link(X.cell(row=last + 2, column=1), "https://cyberdudeuk.github.io/dcat-ap-uk/downloads.html", "Source: DCAT-AP UK downloads, connectors and crosswalks")
     # code values: label -> IRI, for the coded columns
-    codes = [r for r in csv.DictReader(open(os.path.join(DCAT_DIR, "codelists.csv"), encoding="utf-8"))
+    codes = [r for r in csv.DictReader(io.StringIO(_rd(os.path.join(DCAT_DIR, "codelists.csv"))))
              if r["codelist"] in ("access-rights", "security-classification", "personal-data", "licences", "frequency")]
     X.cell(row=last + 4, column=1, value="Code lists: label to the value written in the export").font = font(bold=True)
     for i, r in enumerate(codes):

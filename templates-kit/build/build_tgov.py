@@ -3,7 +3,7 @@
 Usage: python3 build_tgov.py OUT.xlsx PLAYBOOK_DATA_DIR
 PLAYBOOK_DATA_DIR is the playbooks' published data folder (glossary.csv, requirements.csv).
 """
-import csv, sys, re, datetime
+import csv, io, sys, re, datetime
 from pathlib import Path
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -14,6 +14,15 @@ from openpyxl.formatting.rule import FormulaRule
 from openpyxl.workbook.defined_name import DefinedName
 from openpyxl.comments import Comment
 import os, importlib
+def _rd(path, enc="utf-8"):
+    """Read a whole text file and close it (CodeQL: file not always closed)."""
+    with open(path, encoding=enc) as fh:
+        return fh.read()
+
+
+def _wr(path, text, enc="utf-8"):
+    with open(path, "w", encoding=enc) as fh:
+        fh.write(text)
 S = importlib.import_module(os.environ.get('SPEC', 'tgov_spec'))
 TITLE = getattr(S, 'TITLE', 'Data governance logs (T-GOV-1 to T-GOV-5)')
 LOGO = os.environ.get('LOGO')
@@ -35,8 +44,8 @@ wb = Workbook()
 start = wb.active; start.title = "Start here"
 
 # ------------------------------------------------------------------ reference data
-gloss = {r["id"]: r for r in csv.DictReader(open(DATA / "glossary.csv", encoding="utf-8"))}
-reqs = list(csv.DictReader(open(DATA / "requirements.csv", encoding="utf-8")))
+gloss = {r["id"]: r for r in csv.DictReader(io.StringIO(_rd(DATA / "glossary.csv")))}
+reqs = list(csv.DictReader(io.StringIO(_rd(DATA / "requirements.csv"))))
 
 def banner(ws, title, sub=None, width=10):
     ws.sheet_view.showGridLines = False
@@ -70,10 +79,7 @@ L["A4"] = "List"; L["B4"] = "Provenance"; L["C4"] = "Scope and purpose"; L["D4"]
 for c in "ABCDEFGH": L[f"{c}4"].font = font(bold=True); L[f"{c}4"].fill = fill(GREY)
 col0 = 10  # values start at column J
 STATUS = {"V": "Published standard or code list", "PB": "Defined by the playbook template", "P": "Practitioner convention (unpublished source)", "O": "Workbook convention: candidate for endorsement", "K": "Unverified convention: check before relying on it"}
-def custodian(src):
-    if "dcat-ap-uk" in src: return "DCAT-AP UK maintainer"
-    if "gov.uk" in src: return "GOV.UK guidance owner (see source)"
-    return "DAM capability playbooks maintainer"
+from kitlib import custodian  # C1: tested directly in test_all.py
 CHANGE = "Add new values at the end and extend the named range. Never delete or reuse a value already in use: mark it deprecated instead. Published code lists change only through their custodian."
 r = 5
 NUMERIC = {"CadenceMonths", "Scale5"}

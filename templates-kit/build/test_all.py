@@ -67,5 +67,13 @@ _git = subprocess.run(["git", "-C", _here, "ls-files", "."], capture_output=True
 if _git.returncode == 0:   # only inside a git checkout
     _tracked = set(_git.stdout.split())
     bad += [("not tracked by git", f) for f in ("build_tgov.py", "gen_all.py", "exports.py", "gen_catalog.py", "principles.py", "tgov_spec.py",
-            "test_all.py", "test_tgov.py", "test_exports.py", "test_front_door.py") if f not in _tracked]
+            "test_all.py", "test_tgov.py", "test_exports.py", "test_front_door.py", "kitlib.py") if f not in _tracked]
+# C1 regression (1 Dec 2026, CodeQL): a list's custodian is decided by the source URL's host, not a substring of it
+from kitlib import custodian
+for _u, _want in [("https://www.gov.uk/guidance/x", "GOV.UK guidance owner (see source)"),
+                  ("https://gov.uk.evil.example/x", "DAM capability playbooks maintainer"),
+                  ("https://evil.example/?next=gov.uk", "DAM capability playbooks maintainer"),
+                  ("https://cyberdudeuk.github.io/dcat-ap-uk/codelists.html#frequency", "DCAT-AP UK maintainer"),
+                  ("https://evil.example/dcat-ap-uk/", "DAM capability playbooks maintainer"), ("", "DAM capability playbooks maintainer")]:
+    if custodian(_u) != _want: bad.append(("custodian", _u, custodian(_u)))
 print("structural faults:", len(bad), bad[:6]); sys.exit(1 if fails or bad else 0)
