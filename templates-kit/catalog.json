@@ -186,6 +186,13 @@
        "calc": false
       },
       {
+       "h": "Review frequency",
+       "ob": "R",
+       "t": "List",
+       "lst": "Cadence",
+       "calc": false
+      },
+      {
        "h": "Next review",
        "ob": "M",
        "t": "Date",
@@ -700,7 +707,7 @@
        "calc": false
       },
       {
-       "h": "Description",
+       "h": "Issue description",
        "ob": "M",
        "t": "Text",
        "lst": null,
@@ -930,7 +937,7 @@
        "calc": false
       },
       {
-       "h": "Needed by",
+       "h": "Required by (date)",
        "ob": "M",
        "t": "Date",
        "lst": null,

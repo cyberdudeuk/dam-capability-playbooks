@@ -51,10 +51,10 @@ Then recalculate each workbook (so cached values are present) and convert to Ope
 
 | Test | What it proves |
 | --- | --- |
-| `test_tgov.py` | 51 behaviour checks on the governance logs, plus links and no formula pointing at a missing sheet |
-| `test_all.py` | Calculations and cross-sheet lookups in the generated workbooks; every drop-down names a defined list; every template sheet has prompts and a next-step link |
+| `test_tgov.py` | 51 behaviour checks on the governance logs, 9 checks that the pilot review's adopted comments stay adopted, plus links and no formula pointing at a missing sheet |
+| `test_all.py` | Calculations and cross-sheet lookups in the generated workbooks; every drop-down names a defined list; every template sheet has prompts and a next-step link; the best-practice principle mapping (`build/principles.py`) names only real templates and principles and shows on How to fill in |
 | `test_exports.py` | 26 checks on the catalogue and task exports: tool headings, code conversion, dates, periods, packing rows to the top |
-| `test_front_door.py` | 19 checks on the front door, including CSV quoting, code decoding, banner rows, and that file content is never treated as markup |
+| `test_front_door.py` | 19 checks on the front door, including CSV quoting, code decoding, banner rows, and that file content is never treated as markup. Serves the kit itself on `PORT` if nothing is listening |
 
 Each test has been shown to fail when its fault is put back. The tests read `RECALC` (a LibreOffice
 recalculation helper) and, for the front door, `KIT_DIR` and `PORT`.

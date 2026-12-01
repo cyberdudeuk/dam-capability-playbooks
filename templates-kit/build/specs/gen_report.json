@@ -1,0 +1,162 @@
+{
+ "report": {
+  "01-governance": [
+   "Data governance templates (T-GOV-1, T-GOV-2, T-GOV-3, T-GOV-4, T-GOV-5, T-GOV-6)",
+   10,
+   124
+  ],
+  "02-cataloguing": [
+   "Data cataloguing templates (T-CAT-1, T-CAT-2, T-CAT-3, T-CAT-4)",
+   5,
+   53
+  ],
+  "03-quality": [
+   "Data quality templates (T-DQ-1, T-DQ-2, T-DQ-3)",
+   4,
+   40
+  ],
+  "04-strategy": [
+   "Strategy: capability playbook templates (T-STR-1)",
+   2,
+   18
+  ],
+  "05-tools": [
+   "Tools: capability playbook templates (T-PRC-1, T-PRC-2, T-PRC-3, T-PRC-4)",
+   6,
+   65
+  ],
+  "06-risk": [
+   "Risk: capability playbook templates (T-RSK-1)",
+   2,
+   21
+  ],
+  "07-suppliers": [
+   "Suppliers: capability playbook templates (T-SUP-1)",
+   2,
+   16
+  ],
+  "08-skills": [
+   "Skills: capability playbook templates (T-SKL-1)",
+   1,
+   9
+  ],
+  "09-culture": [
+   "Culture: capability playbook templates (T-ENG-1)",
+   2,
+   13
+  ],
+  "10-maturity": [
+   "Maturity: capability playbook templates (T-MAT-1)",
+   1,
+   10
+  ],
+  "11-investment": [
+   "Investment: capability playbook templates (T-INV-1)",
+   2,
+   16
+  ],
+  "12-assurance": [
+   "Assurance: capability playbook templates (T-ASR-1)",
+   1,
+   12
+  ],
+  "13-legacy": [
+   "Legacy: capability playbook templates (T-LEG-1)",
+   4,
+   25
+  ],
+  "14-handover": [
+   "Handover: capability playbook templates (T-HND-1)",
+   2,
+   16
+  ],
+  "15-benefits": [
+   "Benefits: capability playbook templates (T-BEN-1)",
+   1,
+   13
+  ],
+  "16-exit": [
+   "Exit: capability playbook templates (T-EXT-1)",
+   1,
+   12
+  ],
+  "17-leading": [
+   "Leading data asset management: your first year (T-LDR-1, T-LDR-2)",
+   6,
+   41
+  ],
+  "18-learning": [
+   "Learning and CPD log (T-LRN-1)",
+   1,
+   10
+  ],
+  "19-taxonomy-and-reference-data": [
+   "Taxonomy and reference data (proposed) (T-TAX-1, T-TAX-2)",
+   2,
+   24
+  ]
+ },
+ "rules": {
+  "splits": [
+   "Risk (cause, event, effect)",
+   "Action and owner (role)",
+   "Review date and review triggers (for example, a complaint or breach)",
+   "Asset and version",
+   "Meets now or partly or roadmap (with date) or no",
+   "Performance and target"
+  ],
+  "special": [
+   "Checkpoint (30, 60, 90 days, 6 or 12 months)",
+   "Checkpoint",
+   "Optional or mandatory",
+   "Created or changed or depends on",
+   "Strand",
+   "Maturity strand",
+   "Baseline level",
+   "Target level",
+   "Checkpoint level at 6 months",
+   "Checkpoint level at 12 months",
+   "Target at 90 days",
+   "Target at 6 months",
+   "Target at 12 months",
+   "Level at last checkpoint",
+   "Level now",
+   "Evaluator 1 score",
+   "Evaluator 2 score",
+   "Moderated score",
+   "Purpose",
+   "licence",
+   "Purpose (one or more of seven)",
+   "Dimension",
+   "Priority",
+   "Status",
+   "Disposal action",
+   "accessRights",
+   "securityClassification",
+   "Pass or fail",
+   "Owner and successor confirmed",
+   "Metadata checked against the guidance",
+   "Likelihood",
+   "Impact",
+   "Data role"
+  ],
+  "calc": [
+   [
+    "T-DQ-1",
+    "Combined score"
+   ],
+   [
+    "T-RSK-1",
+    "Score"
+   ],
+   [
+    "T-PRC-3",
+    "Weighted score"
+   ],
+   [
+    "T-STR-1",
+    "Rank"
+   ]
+  ]
+ }
+}
