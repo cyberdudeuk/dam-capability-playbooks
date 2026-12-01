@@ -25,7 +25,7 @@ async def main():
         async with pg.expect_download() as dl:
             await pg.click("#go"); await pg.click("text=Download the rows (CSV)")
         path = await (await dl.value).path(); rows = list(csv.reader(io.StringIO(open(path, encoding="utf-8-sig").read())))
-        h = rows[0]; r1 = dict(zip(h, rows[1])); r2 = dict(zip(h, rows[2]))
+        h = rows[0]; r1 = dict(zip(h, rows[1], strict=True)); r2 = dict(zip(h, rows[2], strict=True))
         exp = {"Title (title)": "Outpatient attendances", "Identifier (identifier)": "A-1", "Access rights (accessRights)": "Internal to the public sector",
                "Security classification (securityClassification)": "OFFICIAL", "Personal data (personalData)": "Pseudonymised",
                "Licence (licence)": "Open Government Licence v3.0", "Update frequency (accrualPeriodicity)": "Monthly", "Created (dateCreated)": "01/04/2024",

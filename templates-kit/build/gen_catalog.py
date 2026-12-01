@@ -1,6 +1,5 @@
 """catalog.json for the templates front door: every workbook, sheet and column, in route order, with handoffs and code lists."""
 import json, sys, os, glob, csv, importlib
-import os
 DCAT_DIR = os.environ.get("DCAT_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vendor", "dcat-ap-uk"))
 sys.path[:0] = ["specs", "."]
 OUT = sys.argv[1]

@@ -6,12 +6,10 @@ tasks:     actions and issues laid out for Jira, Azure Boards or a generic task 
 Every value is a formula over the sheet people fill in, so the export is never retyped and never out of date.
 """
 import csv, json, os
-import os
 DCAT_DIR = os.environ.get("DCAT_DIR", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vendor", "dcat-ap-uk"))
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.workbook.defined_name import DefinedName
-from openpyxl.formatting.rule import FormulaRule
 from openpyxl.utils import column_index_from_string as openpyxl_col
 
 DCAT = DCAT_DIR
@@ -86,9 +84,8 @@ def catalogue(wb, src_name, font, fill, BOX, WRAP, link, banner, FIRST=8, LAST=2
     from openpyxl import load_workbook  # noqa (headers on source are read from the workbook in memory)
     S = wb[src_name]
     hdr = {S.cell(row=7, column=c).value: get_column_letter(c) for c in range(1, S.max_column + 1)}
-    for j, (prop, h, how) in enumerate(CAT_COLS, 1):
+    for j, (_prop, h, how) in enumerate(CAT_COLS, 1):
         L = get_column_letter(j)
-        row = 5 + j - 1 + (4 + 1 - 5)  # crosswalk row for this prop: 5 + index
         xr = 5 + (j - 1)
         c = E.cell(row=7, column=j, value=f"=INDEX('Tool crosswalk'!$B${xr}:${lastc}${xr},MATCH($C$3,CatTools,0))")
         c.font = font(bold=True, color="FFFFFF", size=9); c.fill = fill("2A6F7F"); c.alignment = WRAP; c.border = BOX
@@ -161,7 +158,7 @@ def tasks(wb, sources, font, fill, BOX, WRAP, link, banner, FIRST=8):
         S.column_dimensions[hc].hidden = True
         for k in range(1, 201):
             nth = f'MATCH({k},{q}!${hc}${FIRST}:${hc}$207,0)'
-            def g(col, extra=None):
+            def g(col, extra=None, q=q, nth=nth):
                 if not col: return '""'
                 return f'INDEX({q}!${col}${FIRST}:${col}$207,{nth})'
             typ = "Issue" if is_issue else "Task"

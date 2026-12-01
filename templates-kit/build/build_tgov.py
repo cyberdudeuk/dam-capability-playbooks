@@ -93,7 +93,7 @@ for i, (name, (vals, prov, desc, src)) in enumerate(S.LISTS.items()):
     wb.defined_names[name] = DefinedName(name, attr_text=f"Lists!${letter}$5:${letter}${4 + len(vals)}")
     L.column_dimensions[letter].width = max(12, min(34, max(len(str(v)) for v in vals) + 2))
     r += 1
-for c_, w_ in zip("ABCDEFGHI", [18, 10, 48, 9, 22, 20, 40, 12, 3]): L.column_dimensions[c_].width = w_
+for c_, w_ in zip("ABCDEFGHI", [18, 10, 48, 9, 22, 20, 40, 12, 3], strict=True): L.column_dimensions[c_].width = w_
 for rr in range(5, r): L.row_dimensions[rr].height = 36
 r += 1
 L.cell(row=r, column=1, value="Scales used on the Risks sheet").font = font(bold=True, size=11); r += 1
@@ -120,7 +120,7 @@ for i, q in enumerate(reqs):
 last = 4 + len(reqs)
 wb.defined_names["ReqID"] = DefinedName("ReqID", attr_text=f"Requirements!$A$5:$A${last}")
 wb.defined_names["ReqText"] = DefinedName("ReqText", attr_text=f"Requirements!$D$5:$D${last}")
-for col, w in zip("ABCDE", [12, 13, 10, 80, 16]): RQ.column_dimensions[col].width = w
+for col, w in zip("ABCDE", [12, 13, 10, 80, 16], strict=True): RQ.column_dimensions[col].width = w
 RQ.freeze_panes = "A5"
 tab = Table(displayName="Requirements", ref=f"A4:E{last}"); tab.tableStyleInfo = TableStyleInfo(name="TableStyleLight9", showRowStripes=True)
 RQ.add_table(tab)
@@ -186,7 +186,7 @@ for sh in S.SHEETS:
         for rr in range(FIRST, last_row + 1):
             c = ws.cell(row=rr, column=col); c.border = BOX; c.font = font(size=10); c.alignment = WRAP
             if calc:
-                c.value = re.sub(r"\{c:([^}]+)\}", lambda m: letters[m.group(1)], f["f"]).replace("{r}", str(rr))
+                c.value = re.sub(r"\{c:([^}]+)\}", lambda m, L=letters: L[m.group(1)], f["f"]).replace("{r}", str(rr))
                 c.fill = fill(PALE); c.font = font(size=10, color="333333")
             if f["t"] == "Date": c.number_format = "DD/MM/YYYY"
         for ph, vals in (sh.get("prefill") or {}).items():   # rows filled from the source (for example the 11 principles)
@@ -294,7 +294,7 @@ for sh in S.SHEETS:
     for f in sh["fields"]:
         if f["ob"] == "CALC" and f["h"].startswith(("Asset in", "Rule found", "Found in")):
             M.append((f"{sh['name']}: {f['h'].lower()}: not found", f'=COUNTIF({c_("\'" + sh["name"] + "\'", f["h"])},"Not found")', 0, "zero", (sh["name"][8:] or sh["name"], f"#'{sh['name']}'!A1"), "Cross-references that point to nothing.", "0"))
-for i, (m, fml, tgt, kind, src, why, fmt) in enumerate(M):
+for i, (m, fml, tgt, kind, src, why, _fmt) in enumerate(M):
     r = 5 + i
     SM.cell(row=r, column=1, value=m).font = font(size=10)
     v = SM.cell(row=r, column=2, value=fml); v.font = font(size=11, bold=True)
@@ -314,7 +314,7 @@ for i, (m, fml, tgt, kind, src, why, fmt) in enumerate(M):
 lastm = 4 + len(M)
 SM.conditional_formatting.add(f"D5:D{lastm}", FormulaRule(formula=['$D5="Not met"'], fill=fill("F8D7DA")))
 SM.conditional_formatting.add(f"D5:D{lastm}", FormulaRule(formula=['$D5="Met"'], fill=fill("D4EDDA")))
-for col, w in zip("ABCDEF", [44, 10, 11, 12, 14, 60]): SM.column_dimensions[col].width = w
+for col, w in zip("ABCDEF", [44, 10, 11, 12, 14, 60], strict=True): SM.column_dimensions[col].width = w
 SM.cell(row=lastm + 2, column=1, value="Status uses text as well as colour, so it reads the same in greyscale and with a screen reader.").font = font(size=9, italic=True)
 link(SM.cell(row=lastm + 3, column=1), S.GOV + "#measures", "Measures in the governance playbook")
 
@@ -406,7 +406,7 @@ for name, (what, why, when, who, steps, anchor, req, *pg) in HOW.items():
         HT.cell(row=r, column=j).alignment = WRAP; HT.cell(row=r, column=j).border = BOX
     HT.row_dimensions[r].height = max(90, 15 * (len(steps) * 2 + 1))
     r += 1
-for col, w in zip("ABCDEFGHI", [20, 30, 34, 26, 26, 64, 9, 16, 34]): HT.column_dimensions[col].width = w
+for col, w in zip("ABCDEFGHI", [20, 30, 34, 26, 26, 64, 9, 16, 34], strict=True): HT.column_dimensions[col].width = w
 HT.freeze_panes = "B5"
 
 # ------------------------------------------------------------------ Data dictionary
@@ -435,7 +435,7 @@ for sh in S.SHEETS:
             c = DD.cell(row=r, column=j); c.border = BOX; c.alignment = WRAP
             if j not in (14, 15): c.font = font(size=9)
         r += 1
-for col, w in zip("ABCDEFGHIJKLMNO", [18, 24, 14, 36, 9, 16, 11, 16, 22, 40, 18, 40, 24, 8, 10]): DD.column_dimensions[col].width = w
+for col, w in zip("ABCDEFGHIJKLMNO", [18, 24, 14, 36, 9, 16, 11, 16, 22, 40, 18, 40, 24, 8, 10], strict=True): DD.column_dimensions[col].width = w
 DD.freeze_panes = "C5"
 DD.auto_filter.ref = f"A4:O{r - 1}"
 
@@ -457,7 +457,7 @@ for i, row in enumerate(rows):
     for j, v in enumerate(row, 1):
         c = GL.cell(row=rr, column=j, value=v); c.font = font(size=10); c.alignment = WRAP; c.border = BOX
     link(GL.cell(row=rr, column=6), S.GLOSSARY, "Hub glossary"); GL.cell(row=rr, column=6).border = BOX
-for col, w in zip("ABCDEF", [26, 26, 20, 70, 11, 14]): GL.column_dimensions[col].width = w
+for col, w in zip("ABCDEF", [26, 26, 20, 70, 11, 14], strict=True): GL.column_dimensions[col].width = w
 gr = 6 + len(rows)
 GL.cell(row=gr, column=1, value="Provenance: V verified against the primary source · P practitioner material from cross-government playbooks not yet published · O the playbook's own synthesis · K general knowledge, not checked in this release.").font = font(size=9, italic=True)
 link(GL.cell(row=gr + 1, column=1), S.PB_GLOSSARY_CSV, "Download the playbooks' full glossary (CSV)")
@@ -491,7 +491,7 @@ tpl = [("Template", TITLE), ("Template version", VERSION), ("Built", ASAT),
 for i, (k, v) in enumerate(tpl):
     VH.cell(row=64 + i, column=1, value=k).font = font(bold=True, size=10)
     VH.cell(row=64 + i, column=2, value=v).font = font(size=10)
-for col, w in zip("ABCDE", [20, 22, 22, 60, 22]): VH.column_dimensions[col].width = w
+for col, w in zip("ABCDE", [20, 22, 22, 60, 22], strict=True): VH.column_dimensions[col].width = w
 
 # ------------------------------------------------------------------ Start here
 ST = start
@@ -560,7 +560,7 @@ for txt in ["Prototype. This is not official guidance. Where the playbooks repea
             "Names and email addresses: your working copy may name the people holding each role, under your organisation's data protection rules. Do not publish them."]:
     c = ST.cell(row=r, column=1, value=txt); c.font = font(size=9, italic=True, color="444444")
     ST.merge_cells(start_row=r, start_column=1, end_row=r, end_column=8); r += 1
-for col, w in zip("ABCDEFGH", [30, 14, 18, 14, 14, 14, 14, 14]): ST.column_dimensions[col].width = w
+for col, w in zip("ABCDEFGH", [30, 14, 18, 14, 14, 14, 14, 14], strict=True): ST.column_dimensions[col].width = w
 
 # defect V1 (visual check, 1 Dec 2026): numbers and links sat at the bottom of tall rows, out of line with their text.
 for ws in wb.worksheets:

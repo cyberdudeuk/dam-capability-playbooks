@@ -47,6 +47,8 @@ python3 gen_catalog.py ../catalog.json
 
 Then recalculate each workbook (so cached values are present) and convert to OpenDocument with LibreOffice.
 
+Before you push, run the repository's linters from its root, as CI does: `ruff check . && npx eslint .` (D-077).
+
 ## Checks
 
 | Test | What it proves |
