@@ -1781,6 +1781,9 @@ class Site:
         # The asset governance explorer: a standalone page where data and information asset governance meet (public edition).
         # It is published as committed, with its own Content Security Policy and self-checks (docs/explorer.md).
         shutil.copytree(ROOT / 'explorer', self.out / 'explorer')
+        # The templates kit: front door, catalogue and workbooks (defect D-080: it was merged but never published).
+        # Its generator and tests stay in the repository only.
+        shutil.copytree(ROOT / 'templates-kit', self.out / 'templates-kit', ignore=shutil.ignore_patterns('build', '__pycache__', 'vendor'))
         # The site map is built last, from the registry every other page has filled
         (self.out / 'site-map.html').write_text(self.p_sitemap(), encoding='utf-8')
         self.write_llms()

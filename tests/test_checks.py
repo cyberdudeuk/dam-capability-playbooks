@@ -1020,6 +1020,19 @@ class Vaccination(unittest.TestCase):
         edit(self.s / 'quality.html', 'the DAM Policy Explorer or the Data Quality Commons', 'the Data Quality Commons')
         self.fails('c53_tool_homes')
 
+    # Defect D-080: the templates kit was merged but never published (C-54)
+    def test_c54_front_door_missing(self):
+        (self.s / 'templates-kit' / 'index.html').unlink()
+        self.fails('c54_templates_kit_published')
+
+    def test_c54_workbook_missing(self):
+        (self.s / 'templates-kit' / '07-suppliers.ods').unlink()
+        self.fails('c54_templates_kit_published')
+
+    def test_c54_generator_published(self):
+        (self.s / 'templates-kit' / 'build').mkdir()
+        self.fails('c54_templates_kit_published')
+
     # Defect D-064: a step's columns overflowed a 320 px screen (C-52)
     def test_c52_uncapped_grid_minimum(self):
         edit(self.s / 'assets' / 'style.css', 'minmax(min(15rem,100%),1fr)', 'minmax(15rem,1fr)')
