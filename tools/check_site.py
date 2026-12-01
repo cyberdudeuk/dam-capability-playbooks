@@ -1927,17 +1927,22 @@ def c53_tool_homes(site, repo, pages):
     return errs
 
 def c54_templates_kit_published(site, repo, pages):
-    """Rule (defect D-080): the templates kit is published with the site. It was merged but the build never copied it,
-    so every workbook's link to the front door would have led nowhere. The front door, its catalogue and every workbook
-    the catalogue lists, in Excel and OpenDocument, must be in the built site."""
-    import json as _json
+    """Rule (defects D-080, D-081): the templates kit lives in the Data Asset Management Hub. D-080 found the kit merged but
+    never published; D-081 found two copies drifting apart (this site's lacked the Hub's cover pages and lineage). The old
+    address must forward to the Hub's front door, keeping any #section, and no workbook copy may be published here."""
     kit, errs = site / 'templates-kit', []
-    for f in ('index.html', 'catalog.json'):
-        if not (kit / f).is_file():
-            errs.append(f'templates-kit/{f} is not in the built site')
-    if (kit / 'catalog.json').is_file():
-        for w in _json.loads((kit / 'catalog.json').read_text(encoding='utf-8'))['workbooks']:
-            errs += [f'templates-kit/{w[k]} is listed in the catalogue but not published' for k in ('file', 'ods') if not (kit / w[k]).is_file()]
+    door = kit / 'index.html'
+    if not door.is_file():
+        return ['templates-kit/index.html (the forwarding page) is not in the built site']
+    h = door.read_text(encoding='utf-8')
+    want = 'https://gds-dtx.github.io/data-asset-management-hub/playbooks/templates-kit/index.html'
+    if f'data-target="{want}"' not in h or f'url={want}' not in h:
+        errs.append('templates-kit/index.html does not forward to the Hub front door')
+    if not (site / 'assets' / 'retired.js').is_file():
+        errs.append('assets/retired.js is missing, so forwarding would drop the #section')
+    copies = sorted(p.name for p in kit.iterdir() if p.suffix in ('.xlsx', '.ods', '.json'))
+    if copies:
+        errs.append(f'templates-kit publishes copies that belong to the Hub: {copies[:4]}')
     if (kit / 'build').exists():
         errs.append('templates-kit/build (the generator and tests) is published; it belongs in the repository only')
     return errs

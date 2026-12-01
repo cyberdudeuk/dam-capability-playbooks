@@ -1025,8 +1025,12 @@ class Vaccination(unittest.TestCase):
         (self.s / 'templates-kit' / 'index.html').unlink()
         self.fails('c54_templates_kit_published')
 
-    def test_c54_workbook_missing(self):
-        (self.s / 'templates-kit' / '07-suppliers.ods').unlink()
+    def test_c54_d081_copy_published(self):
+        (self.s / 'templates-kit' / '07-suppliers.ods').write_bytes(b'x')
+        self.fails('c54_templates_kit_published')
+
+    def test_c54_d081_forwards_elsewhere(self):
+        edit(self.s / 'templates-kit' / 'index.html', 'playbooks/templates-kit/index.html', 'index.html', count=99)
         self.fails('c54_templates_kit_published')
 
     def test_c54_generator_published(self):

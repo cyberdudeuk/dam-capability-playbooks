@@ -1781,9 +1781,13 @@ class Site:
         # The asset governance explorer: a standalone page where data and information asset governance meet (public edition).
         # It is published as committed, with its own Content Security Policy and self-checks (docs/explorer.md).
         shutil.copytree(ROOT / 'explorer', self.out / 'explorer')
-        # The templates kit: front door, catalogue and workbooks (defect D-080: it was merged but never published).
-        # Its generator and tests stay in the repository only.
-        shutil.copytree(ROOT / 'templates-kit', self.out / 'templates-kit', ignore=shutil.ignore_patterns('build', '__pycache__', 'vendor'))
+        # The templates kit moved to the Data Asset Management Hub (D-081, 1 December 2026): the Hub maintains and publishes
+        # it. This site publishes only a forwarding page at the old address, keeping any #section, so there is one copy.
+        import retire as _retire
+        (self.out / 'templates-kit').mkdir(exist_ok=True)
+        (self.out / 'templates-kit' / 'index.html').write_text(_retire.forward_page('templates-kit/index.html').replace(
+            '</title>', '</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">', 1), encoding='utf-8')
+        (self.out / 'assets' / 'retired.js').write_text(_retire.JS, encoding='utf-8')
         # The site map is built last, from the registry every other page has filled
         (self.out / 'site-map.html').write_text(self.p_sitemap(), encoding='utf-8')
         self.write_llms()

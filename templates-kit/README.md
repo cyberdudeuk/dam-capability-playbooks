@@ -1,4 +1,10 @@
-# DAM templates kit
+# DAM templates kit (moved)
+
+> **Moved to the Data Asset Management Hub on 1 December 2026.** The kit is maintained and published in the Hub
+> repository (`templates-kit/`), at https://gds-dtx.github.io/data-asset-management-hub/playbooks/templates-kit/.
+> This copy is frozen at 0.1.0 for sandbox experiments and is not published: this site's old kit address forwards
+> to the Hub (D-081). Make changes in the Hub, or try them here and bring them over in a managed release.
+
 
 Fill-in workbooks for every template in the DAM capability playbooks, and a front door that routes people to the
 right workbook and fills sheets from what they already hold.
