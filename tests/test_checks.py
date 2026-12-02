@@ -1037,6 +1037,15 @@ class Vaccination(unittest.TestCase):
         (self.s / 'templates-kit' / 'build').mkdir()
         self.fails('c54_templates_kit_published')
 
+    # Defect D-082: the AI guides cited the retired site
+    def test_c55_retired_address(self):
+        edit(self.s / 'llms.txt', 'gds-dtx.github.io/data-asset-management-hub/playbooks/', 'cyberdudeuk.github.io/dam-capability-playbooks/', count=1)
+        self.fails('c55_ai_guides_use_hub_addresses')
+
+    def test_c55_missing(self):
+        (self.s / 'llms-full.txt').unlink()
+        self.fails('c55_ai_guides_use_hub_addresses')
+
     # Defect D-064: a step's columns overflowed a 320 px screen (C-52)
     def test_c52_uncapped_grid_minimum(self):
         edit(self.s / 'assets' / 'style.css', 'minmax(min(15rem,100%),1fr)', 'minmax(15rem,1fr)')

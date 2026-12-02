@@ -3533,7 +3533,10 @@ class Site:
         return self.page('reuse', 'Use and reuse', body, drawer, crumbs=['Use and reuse'])
 
     def write_llms(self):
-        m, base, d = self.m, self.m['site_url'], self.d
+        # D-082 (2 December 2026): the playbooks are read in the Data Asset Management Hub, so the AI guides give the Hub's
+        # addresses (published_at), not this sandbox's retired site; glossary entries link to each term in the Hub glossary
+        m, base, d = self.m, self.m.get('published_at') or self.m['site_url'], self.d
+        hub_root = base.split('playbooks/')[0] if 'playbooks/' in base else ''
         lines = [f'# {m["title"]}', '', f'> {m["subtitle"]}. A prototype, not official GOV.UK guidance; where it repeats GOV.UK, the GOV.UK page is the authority.', '',
                  'Content is under the Open Government Licence v3.0. Cite the page each answer comes from.', '', '## Pages', '']
         for k, (title, _) in self.reg.items():
@@ -3549,7 +3552,7 @@ class Site:
         full += ['', '## Capability model', ''] + [f'- {c["id"]} {c["name"]} ({FLAGS[c["flag"]][0]}): {c["note"]} [{base}capability-model.html#{c["id"]}]' for c in d.get('capmap', [])]
         full += ['', '## Delivery and change practices', ''] + [f'- {x["id"]} {x["title"]}: {x["why"]} Actions: ' + ' '.join(x['actions']) + f' [{base}change.html#{x["id"]}]' for x in d.get('change', {}).get('items', [])]
         full += ['', '## Sector supplements', ''] + [f'- {x["title"]}: {x["summary"]} [{base}sectors.html#{x["id"]}]' for x in d.get('supplements', [])]
-        full += ['', '## Glossary', ''] + [f'- {c["term"]}: {c["def"]}' for c in d['concepts']]
+        full += ['', '## Glossary', ''] + [f'- {c["term"]}: {c["def"]}' + (f' [{hub_root}index.html#knowledge--glossary--{c["id"]}]' if hub_root and c.get('id') else '') for c in d['concepts']]
         (self.out / 'llms-full.txt').write_text('\n'.join(full) + '\n', encoding='utf-8')
 
     # -- version 1.8: tools and interoperability ------------------------------------------------
