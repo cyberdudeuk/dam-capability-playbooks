@@ -95,10 +95,13 @@ jobs:
       - name: Browser checks
         run: python tools/check_browser.py
       - name: Browser check vaccinations
+        # D-083 (3 Dec 2026): run one at a time these took 25 of the build's 35 minutes, so a Hub pin move waited about two hours.
+        # Each run serves the site on its own free port and only reads it, so they run side by side, one per CPU.
+        # Every vaccination still runs, and any one that fails prints its log and fails the step.
         run: |
-          for b in overflow contrast focusfill consoleerror search tabs filters noscript contact progress display finder selfassess navclip damarole tours compass compasswheel compassdir compassmenu compasssub ask; do
-            python tools/check_browser.py --break "$b"
-          done
+          printf '%s\n' overflow contrast focusfill consoleerror search tabs filters noscript contact progress display finder selfassess navclip damarole tours compass compasswheel compassdir compassmenu compasssub ask explorer \
+            | xargs -P "$(nproc)" -I{} sh -c 'python tools/check_browser.py --break {} > "$RUNNER_TEMP/vac_{}.log" 2>&1 || { echo "::error::vaccination {} failed"; cat "$RUNNER_TEMP/vac_{}.log"; exit 1; }'
+          cat "$RUNNER_TEMP"/vac_*.log | grep -c "^pass vaccination" | xargs -I{} test {} -eq 23
       - name: Open or update a health issue for a person to act on
         if: steps.health.outputs.code == '2' && github.event_name != 'pull_request'
         env:

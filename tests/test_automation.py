@@ -134,3 +134,17 @@ class Trials(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class BrowserVaccinations(unittest.TestCase):
+    """D-083 (3 Dec 2026): the workflow listed 22 browser vaccinations by hand while check_browser.py defined 23, so the
+    'explorer' break never ran in CI. The workflow must run every defined break and expect exactly that many passes."""
+
+    def test_workflow_runs_every_break(self):
+        import check_browser
+        wf = (WF / 'pages.yml').read_text(encoding='utf-8')
+        m = re.search(r"printf '%s\\n' ([a-z ]+?) \\", wf)
+        self.assertIsNotNone(m, 'vaccination list not found in pages.yml')
+        self.assertEqual(sorted(m.group(1).split()), sorted(check_browser.BREAKS))
+        self.assertIn(f'-eq {len(check_browser.BREAKS)}', wf)
+
