@@ -1176,7 +1176,8 @@ class Vaccination(unittest.TestCase):
     def test_c35_d051_page_the_sync_found_gone_may_be_dropped(self):
         def drop(d):
             d['directory'] = [e for e in d['directory'] if e['url'] != self.AP_REUSE]
-            d['sync']['bad'] = [self.AP_REUSE]
+            # D-084: keep what the real sync flagged; replacing the list made the test fail whenever the live sync found a page gone
+            d['sync']['bad'] = list((d.get('sync') or {}).get('bad') or []) + [self.AP_REUSE]
         self._data(drop)
         r = check_site.run(self.s, self.r, quiet=True)
         self.assertNotIn('c35_estate_compass', r, r.get('c35_estate_compass'))
