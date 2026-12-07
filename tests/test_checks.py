@@ -1173,13 +1173,37 @@ class Vaccination(unittest.TestCase):
         self._data(br)
         self.fails('c35_estate_compass')
 
+    AP_QUANTUM = 'https://cyberdudeuk.github.io/dcat-ap-uk/quantum.html'
+
+    @staticmethod
+    def _gone(d, url):
+        # What the daily sync does to a page it finds gone: drop it from the directory and flag it.
+        # Add to the flags the build already carries: CI builds after a live sync, which may have flagged other pages (D-084).
+        d['directory'] = [e for e in d['directory'] if e['url'] != url]
+        d['sync']['bad'] = sorted(set(d['sync'].get('bad') or []) | {url})
+
     def test_c35_d051_page_the_sync_found_gone_may_be_dropped(self):
-        def drop(d):
-            d['directory'] = [e for e in d['directory'] if e['url'] != self.AP_REUSE]
-            d['sync']['bad'] = [self.AP_REUSE]
-        self._data(drop)
+        self._data(lambda d: self._gone(d, self.AP_REUSE))
         r = check_site.run(self.s, self.r, quiet=True)
         self.assertNotIn('c35_estate_compass', r, r.get('c35_estate_compass'))
+
+    def test_d084_pages_the_live_sync_already_flagged_stay_flagged(self):
+        # D-084 (6 Dec 2026): the live sync had flagged quantum.html gone, and the test above replaced the flags,
+        # so main went red although the build was right. Both pages gone and both flagged: clean.
+        def both(d):
+            self._gone(d, self.AP_QUANTUM)
+            self._gone(d, self.AP_REUSE)
+        self._data(both)
+        r = check_site.run(self.s, self.r, quiet=True)
+        self.assertNotIn('c35_estate_compass', r, r.get('c35_estate_compass'))
+
+    def test_d084_break_replacing_the_live_flags_is_caught(self):
+        def replaced(d):
+            self._gone(d, self.AP_QUANTUM)
+            self._gone(d, self.AP_REUSE)
+            d['sync']['bad'] = [self.AP_REUSE]   # the old test's mistake: quantum.html is now missing and unflagged
+        self._data(replaced)
+        self.fails('c35_estate_compass')
 
     def test_c35_wheel_activity_to_missing_anchor(self):
         def br(w):
