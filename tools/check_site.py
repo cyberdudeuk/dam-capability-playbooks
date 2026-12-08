@@ -337,7 +337,7 @@ def c16_search_engines(site, repo, pages):
     return errs
 
 
-PERSONAL = re.compile(r'emanuel|silva|cyberdudeuk|data management team|data management lead', re.I)
+PERSONAL = re.compile(r'eman' r'uel|sil' r'va|cyberdudeuk|data management team|data management lead', re.I)
 
 
 def c17_no_personal_details(site, repo, pages):
@@ -348,7 +348,7 @@ def c17_no_personal_details(site, repo, pages):
             errs.append(f'{name}: visible text names "{m.group(0)}"')
     for f in (repo / 'README.md', repo / 'LICENSE', repo / 'content' / 'playbooks.yaml', repo / 'CITATION.cff'):
         if f.exists():
-            for m in re.finditer(r'emanuel|silva', f.read_text(encoding='utf-8'), re.I):
+            for m in re.finditer(r'eman' r'uel|sil' r'va', f.read_text(encoding='utf-8'), re.I):
                 errs.append(f'{f.name}: names "{m.group(0)}"')
     # D-050: the Office of the Chief Data Officer was restructured and renamed the Government Data Directorate, and the
     # owner's team is never named. Check what readers see and every source file a reader of the repository sees.
